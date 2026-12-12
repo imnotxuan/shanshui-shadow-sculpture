@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>山水 · 光影雕塑</title>
+  <meta name="description" content="一束光，两幅字。左右拖动，转过九十度，观察同一件雕塑的影子。">
+  <meta name="theme-color" content="#15120e">
+  <link rel="icon" href="./seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.mjs"></script>
+</head>
+<body>
+  <main id="gallery" aria-label="山水光影雕塑">
+    <div id="stage" role="img" aria-label="暖光照在悬浮于石台上方的金属雕塑上，墙上的影子随雕塑旋转，从山字变成水字。">
+      <canvas id="room"></canvas>
+      <canvas id="shade"></canvas>
+      <canvas id="metal"></canvas>
+      <canvas id="air"></canvas>
+    </div>
+    <header>
+      <div class="title">
+        <h1>山水</h1><img alt="" width="18" height="26" src="./seal.svg">
+        <span>光影雕塑</span>
+      </div>
+      <button id="expand" aria-label="进入全屏" title="进入全屏 (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+          <path class="open" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+          <path class="close" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/>
+        </svg>
+      </button>
+    </header>
+    <footer>
+      <button id="play" aria-label="自动旋转" aria-pressed="false" title="自动旋转 (空格)">
+        <span class="disc">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path class="playIcon" d="M7.8 5.2Q7.5 4.2 8.7 4.9L19.3 11.4Q20.3 12 19.3 12.6L8.7 19.1Q7.5 19.8 7.8 18.8Z"/>
+            <path class="pauseIcon" d="M6.8 5.4h3.6v13.2H6.8zm6.8 0h3.6v13.2h-3.6z"/>
+          </svg>
+        </span>
+        <span class="action">自动旋转</span>
+      </button>
+      <div class="dial">
+        <button id="start" aria-label="转到山" aria-pressed="true">山</button>
+        <div class="gauge">
+          <div class="ticks" aria-hidden="true"></div>
+          <div class="needle" aria-hidden="true"></div>
+          <output for="angle" aria-hidden="true">0°</output>
+          <input type="range" id="angle" aria-label="雕塑旋转角度" min="0" max="90" step="0.1" value="0">
+        </div>
+        <button id="end" aria-label="转到水" aria-pressed="false">水</button>
+      </div>
+      <div class="hint">
+        <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M5 12h5m-2-3-3 3 3 3m19-3h-5m2-3 3 3-3 3"/>
+          <rect x="12.1" y="4" width="7.8" height="16" rx="3.9"/>
+          <path d="M16 7.2v2.6"/>
+        </svg>
+        左右拖动
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
