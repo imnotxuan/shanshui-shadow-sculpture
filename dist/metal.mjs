@@ -32,7 +32,7 @@ void main(){
   gl_Position=vec4(world.x/extent,-(world.y*c+world.z*s)/extent,-depth,1.-depth/lens);
 }`
 
-// 晨光天青瓷与透润玉釉着色：柔和天光漫反射 + 方向日光自遮挡 + 瓷面微雾颗粒 + 润白边缘高光。
+// 低饱和灰绿釉陶瓷着色：克制侧光 + 清晰块体自遮挡与倒角厚度 + 右侧纸幕暖色微弱回光，无塑料反光或喧宾夺主的高光。
 const fragmentSource = `#version 300 es
 precision highp float;
 precision highp sampler3D;
@@ -64,14 +64,14 @@ float sheen(float distance,float sharpness) {
 void main(){
   vec3 margin=radii-abs(relative)+abs(normal)*100.;
   float edge=min(margin.x,min(margin.y,margin.z));
-  vec3 bevel=clamp(1.-margin/.38,0.,1.)*sign(relative);
+  vec3 bevel=clamp(1.-margin/.36,0.,1.)*sign(relative);
   vec3 n=normalize(normal+bevel);
   vec3 N=normalize(basis*n);
   vec3 V=normalize(view);
   vec3 R=reflect(-V,N);
 
-  float occ=mass(1.3,1.)*.86+mass(3.2,2.2)*.72+mass(7.5,3.55)*.66+mass(14.,4.4)*.48;
-  float ao=exp(-occ*.84);
+  float occ=mass(1.3,1.)*.92+mass(3.2,2.2)*.78+mass(7.5,3.55)*.68+mass(14.,4.4)*.48;
+  float ao=exp(-occ*.96);
   float facing=max(dot(n,ray),0.);
   float visibility=1.;
   if(facing>.001) {
@@ -79,37 +79,40 @@ void main(){
       float stepSize=float(i*i)*1.6;
       vec3 at=(point+normal*.6+ray*stepSize)/units+.5;
       if(any(lessThan(at,vec3(0)))||any(greaterThan(at,vec3(1)))) break;
-      visibility*=1.-textureLod(occupancy,at,log2(float(i))+.35).r*.92;
+      visibility*=1.-textureLod(occupancy,at,log2(float(i))+.35).r*.94;
     }
   }
 
   float stamp=rand(floor(gl_FragCoord.xy));
-  float ceramic=rand(vec2(floor(point.y*12.+point.x*.09),floor(tone*370.)));
-  float grain=(ceramic*.042+stamp*.030-.036);
+  float ceramic=rand(vec2(floor(point.y*10.+point.x*.08),floor(tone*370.)));
+  float grain=(ceramic*.026+stamp*.018-.022);
 
-  float yaw=atan(R.x,R.z)+.24*(tone-.5)+grain*.22;
-  float windowBox=sheen(yaw-1.08,5.5)+sheen(yaw+.55,9.)*.65+sheen(yaw+2.4,7.)*.48;
-  float glazeSpec=sheen(yaw-1.42,110.)+.55*sheen(yaw+.72,165.);
+  float yaw=atan(R.x,R.z)+.18*(tone-.5)+grain*.16;
+  float satinBand=sheen(yaw-1.05,4.8)+sheen(yaw+.62,8.5)*.45;
+  float glazeSpec=sheen(yaw-1.36,72.)*.55;
 
-  float sky=smoothstep(-.18,.92,-N.y);
-  float groundBounce=smoothstep(.1,.95,N.y);
-  float grad=clamp(.52-point.y/units,0.,1.);
+  float sky=smoothstep(-.22,.92,-N.y);
+  float leftKey=max(0.,-N.x*.65+N.z*.76);
+  float paperBounce=max(0.,N.x*.88+N.z*.32)*smoothstep(-.3,.8,N.x);
   float sun=facing*visibility;
-  float fresnel=pow(1.-abs(dot(N,V)),2.7);
-  float lip=1.-smoothstep(.03,.32,edge);
+  float fresnel=pow(1.-abs(dot(N,V)),3.0);
+  float lip=1.-smoothstep(.04,.34,edge);
 
-  vec3 base=mix(glazeA,glazeB,.16+tone*.64);
-  vec3 shadowTint=mix(glazeA*vec3(.54,.62,.66),vec3(.46,.57,.58),.18);
+  vec3 base=mix(glazeA,glazeB,.16+tone*.54);
+  vec3 deepGlaze=mix(glazeA*vec3(.30,.34,.33),vec3(.13,.15,.15),.32);
 
-  float lit=.30+.44*sun+.32*sky+.14*max(0.,-N.x)+.08*groundBounce+.07*grad;
-  float shaded=mix(.38,1.0,ao);
-  vec3 diffuse=mix(shadowTint,base,clamp(lit*shaded,.06,1.))*(.80+.26*lit);
+  float lit=.18+.56*sun+.22*sky+.14*leftKey;
+  float shaded=mix(.32,1.0,ao);
+  vec3 diffuse=mix(deepGlaze,base,clamp(lit*shaded,.04,1.))*(.74+.32*lit);
 
-  vec3 spec=vec3(.98,.995,.99)*(.15*windowBox+.30*glazeSpec)*(.36+.64*ao);
-  vec3 rim=mix(glazeB,vec3(1.,.998,.99),.60)*(fresnel*.24+lip*(.11+.23*ao)*(.62+.38*sky));
-  vec3 sunKiss=vec3(1.,.99,.96)*sun*.13*(.4+.6*ao);
+  // 右侧暖白纸幕的微弱漫反射回光，勾出深灰背景下的右侧轮廓厚度
+  vec3 bounce=vec3(.92,.89,.82)*paperBounce*.11*(.45+.55*ao);
+  // 克制的哑光陶瓷缎面高光与倒角细线
+  vec3 spec=vec3(.93,.94,.91)*(.09*satinBand+.14*glazeSpec)*(.34+.66*ao)*(.45+.55*sun);
+  vec3 rim=mix(glazeB,vec3(.88,.89,.85),.38)*(fresnel*.15+lip*(.09+.17*ao)*(.48+.52*sky));
+  vec3 keyWarm=vec3(.97,.95,.90)*sun*.08*(.4+.6*ao);
 
-  vec3 rgb=diffuse+spec+rim+sunKiss+grain*.06;
+  vec3 rgb=diffuse+bounce+spec+rim+keyWarm+grain*.04;
   color=vec4(clamp(rgb,0.,1.),1.);
 }`
 

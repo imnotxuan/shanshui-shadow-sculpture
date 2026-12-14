@@ -100,58 +100,58 @@ const GLYPHS = {
 export const GLAZE_PRESETS = [
   {
     id: 'celadon',
-    name: '天青',
-    accent: '#166257',
-    accentSoft: 'rgba(22, 98, 87, 0.11)',
-    shadow: '#25413e',
-    glazeA: [0.39, 0.65, 0.61],
-    glazeB: [0.83, 0.93, 0.91],
-    wallTint: [0.95, 0.985, 0.975],
-    hsl: [168, 36]
+    name: '青灰',
+    accent: '#8da195',
+    accentSoft: 'rgba(141, 161, 149, 0.16)',
+    shadow: '#1d1f1e',
+    glazeA: [0.38, 0.45, 0.41],
+    glazeB: [0.66, 0.72, 0.68],
+    wallTint: [0.945, 0.925, 0.886],
+    hsl: [148, 12]
   },
   {
     id: 'bamboo',
-    name: '竹露',
-    accent: '#1b6143',
-    accentSoft: 'rgba(27, 97, 67, 0.11)',
-    shadow: '#244032',
-    glazeA: [0.38, 0.64, 0.50],
-    glazeB: [0.84, 0.94, 0.87],
-    wallTint: [0.955, 0.985, 0.965],
-    hsl: [150, 34]
+    name: '苍苔',
+    accent: '#859c8a',
+    accentSoft: 'rgba(133, 156, 138, 0.16)',
+    shadow: '#1e201d',
+    glazeA: [0.36, 0.43, 0.38],
+    glazeB: [0.64, 0.70, 0.65],
+    wallTint: [0.942, 0.924, 0.885],
+    hsl: [134, 12]
   },
   {
     id: 'sky',
-    name: '晴岚',
-    accent: '#1b5778',
-    accentSoft: 'rgba(27, 87, 120, 0.11)',
-    shadow: '#223b4d',
-    glazeA: [0.39, 0.61, 0.75],
-    glazeB: [0.85, 0.93, 0.97],
-    wallTint: [0.95, 0.98, 0.995],
-    hsl: [200, 38]
+    name: '雾岚',
+    accent: '#889aa8',
+    accentSoft: 'rgba(136, 154, 168, 0.16)',
+    shadow: '#1c1f21',
+    glazeA: [0.38, 0.43, 0.47],
+    glazeB: [0.66, 0.71, 0.74],
+    wallTint: [0.942, 0.924, 0.89],
+    hsl: [204, 13]
   },
   {
     id: 'blossom',
-    name: '浅棠',
-    accent: '#924037',
-    accentSoft: 'rgba(146, 64, 55, 0.11)',
-    shadow: '#422d2c',
-    glazeA: [0.71, 0.48, 0.45],
-    glazeB: [0.95, 0.88, 0.86],
-    wallTint: [0.985, 0.975, 0.97],
-    hsl: [8, 34]
+    name: '素陶',
+    accent: '#a99b8e',
+    accentSoft: 'rgba(169, 155, 142, 0.16)',
+    shadow: '#211f1d',
+    glazeA: [0.49, 0.45, 0.42],
+    glazeB: [0.74, 0.71, 0.67],
+    wallTint: [0.948, 0.926, 0.886],
+    hsl: [26, 11]
   },
   {
     id: 'aqua',
-    name: '晨玉',
-    accent: '#155c68',
-    accentSoft: 'rgba(21, 92, 104, 0.11)',
-    shadow: '#1f3e46',
-    glazeA: [0.35, 0.64, 0.70],
-    glazeB: [0.83, 0.94, 0.96],
-    wallTint: [0.945, 0.985, 0.99],
-    hsl: [188, 38]
+    name: '月白',
+    accent: '#97a59d',
+    accentSoft: 'rgba(151, 165, 157, 0.16)',
+    shadow: '#1d201e',
+    glazeA: [0.44, 0.48, 0.46],
+    glazeB: [0.72, 0.76, 0.73],
+    wallTint: [0.945, 0.926, 0.888],
+    hsl: [152, 9]
   }
 ]
 
@@ -312,7 +312,7 @@ function segment(row, random, minW, spanW) {
 }
 
 // 精确双面纯刚体雕刻（行覆盖一致时 100% 像素级精确，零误差、零溢影）
-function buildDual([a, b], { seed, minW = 5, spanW = 14, minH = 4, spanH = 18 }) {
+export function buildDual([a, b], { seed, minW = 5, spanW = 14, minH = 4, spanH = 18 }) {
   const random = randomSequence(seed)
   const pieces = []
   for (let y = 0; y < size; ++y) {
@@ -332,6 +332,274 @@ function buildDual([a, b], { seed, minW = 5, spanW = 14, minH = 4, spanH = 18 })
       pieces.push({ x, y, z, w, h, d, tone: random() })
       front.fill(0, x, x + w)
       side.fill(0, z, z + d)
+    }
+  }
+  return pieces
+}
+
+// 统计体素网格中的 6-邻接（共面）连通分量数与体积，用于三维整体性定量对比。
+export function analyzeConnectivity(blocks) {
+  const N = size * size * size, N2 = size * size
+  const occ = new Uint8Array(N)
+  let voxels = 0, overlap = 0
+  for (const b of blocks) {
+    for (let y = b.y; y < b.y + b.h; y++)
+      for (let x = b.x; x < b.x + b.w; x++) {
+        const base = (y * size + x) * size
+        for (let z = b.z; z < b.z + b.d; z++) {
+          if (occ[base + z]) overlap++
+          else { occ[base + z] = 1; voxels++ }
+        }
+      }
+  }
+  const vis = new Uint8Array(N)
+  const q = new Int32Array(voxels)
+  const componentSizes = []
+  for (let i = 0; i < N; i++) {
+    if (!occ[i] || vis[i]) continue
+    let head = 0, tail = 0
+    vis[i] = 1
+    q[tail++] = i
+    while (head < tail) {
+      const cur = q[head++]
+      const z = cur % size
+      const xy = (cur - z) / size
+      const x = xy % size
+      const y = (xy - x) / size
+      if (x > 0 && occ[cur - size] && !vis[cur - size]) { vis[cur - size] = 1; q[tail++] = cur - size }
+      if (x + 1 < size && occ[cur + size] && !vis[cur + size]) { vis[cur + size] = 1; q[tail++] = cur + size }
+      if (y > 0 && occ[cur - N2] && !vis[cur - N2]) { vis[cur - N2] = 1; q[tail++] = cur - N2 }
+      if (y + 1 < size && occ[cur + N2] && !vis[cur + N2]) { vis[cur + N2] = 1; q[tail++] = cur + N2 }
+      if (z > 0 && occ[cur - 1] && !vis[cur - 1]) { vis[cur - 1] = 1; q[tail++] = cur - 1 }
+      if (z + 1 < size && occ[cur + 1] && !vis[cur + 1]) { vis[cur + 1] = 1; q[tail++] = cur + 1 }
+    }
+    componentSizes.push(tail)
+  }
+  componentSizes.sort((u, v) => v - u)
+  return { blocks: blocks.length, voxels, overlap, components: componentSizes.length, componentSizes }
+}
+
+// 影子严格逐像素不变（diffA === 0 && diffB === 0）前提下的双面整体性雕刻：
+// 1) 逐层排块优先与上层已有块体共面接触，减少悬空碎块且不增加多余体积；
+// 2) 仅在两目标投影均允许的公共格网 A[y][x] && B[y][z] 内，通过 0-1 BFS 寻找最短细桥连接剩余孤立部分；
+// 3) 若视觉外壳本身允许，可将碎片收敛为单一整体且保持轻盈镂空轮廓。
+export function buildDualConnected([a, b], { seed, minW = 5, spanW = 14, minH = 4, spanH = 18 }) {
+  const random = randomSequence(seed)
+  const N = size * size * size, N2 = size * size
+  const occ = new Uint8Array(N)
+  const pieces = []
+
+  const getRuns = row => {
+    const runs = []
+    for (let i = 0; i < row.length; ++i) {
+      if (!row[i]) continue
+      const start = i
+      while (row[i]) ++i
+      runs.push([start, i - start])
+    }
+    return runs
+  }
+
+  function pickTouching(row, otherStart, otherLen, y, isFront) {
+    const runs = getRuns(row)
+    const limit = Math.floor(minW + random() * spanW)
+    let best = null, bestScore = -1
+    for (const [rs, rl] of runs) {
+      const len = rl > limit + 2 ? limit : rl
+      const starts = rl > limit + 2 ? [rs, rs + rl - len, rs + Math.floor((rl - len) / 2)] : [rs]
+      for (const s0 of starts) {
+        let touch = 0
+        if (y > 0) {
+          const prevBase = (y - 1) * N2
+          if (isFront) {
+            for (let x = s0; x < s0 + len; x++)
+              for (let z = otherStart; z < otherStart + otherLen; z++)
+                if (occ[prevBase + x * size + z]) touch++
+          } else {
+            for (let x = otherStart; x < otherStart + otherLen; x++)
+              for (let z = s0; z < s0 + len; z++)
+                if (occ[prevBase + x * size + z]) touch++
+          }
+        }
+        const score = touch * 10 + random()
+        if (score > bestScore) { bestScore = score; best = [s0, len] }
+      }
+    }
+    return best
+  }
+
+  for (let y = 0; y < size; ++y) {
+    const front = a[y].slice(), side = b[y].slice()
+    if (front.includes(1) !== side.includes(1)) throw Error('字形在第 ' + y + ' 行不相容')
+    for (const block of pieces) if (block.y + block.h > y) {
+      front.fill(0, block.x, block.x + block.w)
+      side.fill(0, block.z, block.z + block.d)
+    }
+    while (front.includes(1) || side.includes(1)) {
+      const needF = front.includes(1), needS = side.includes(1)
+      let x, w, z, d
+      if (needF && !needS) {
+        const [rx, rw] = segment(front, random, minW, spanW)
+        x = rx; w = rw
+        ;[z, d] = pickTouching(b[y], x, w, y, false)
+      } else if (!needF && needS) {
+        const [rz, rd] = segment(side, random, minW, spanW)
+        z = rz; d = rd
+        ;[x, w] = pickTouching(a[y], z, d, y, true)
+      } else {
+        const [rx, rw] = segment(front, random, minW, spanW)
+        x = rx; w = rw
+        ;[z, d] = pickTouching(side, x, w, y, false)
+      }
+      const stop = Math.min(size - y, Math.floor(minH + random() * spanH))
+      let h = 1
+      while (h < stop && !a[y + h].subarray(x, x + w).includes(0) &&
+              !b[y + h].subarray(z, z + d).includes(0)) ++h
+      pieces.push({ x, y, z, w, h, d, tone: random() })
+      for (let yy = y; yy < y + h; yy++)
+        for (let xx = x; xx < x + w; xx++) {
+          const base = (yy * size + xx) * size
+          occ.fill(1, base + z, base + z + d)
+        }
+      front.fill(0, x, x + w)
+      side.fill(0, z, z + d)
+    }
+  }
+
+  // 一次性标记全部 6-连通分量并记录各分量体素，随后用单次多桶 0-1 BFS 在允许格网 A∩B 内做最小体积桥接
+  const label = new Int32Array(N)
+  const compVoxels = [null]
+  const bfsQ = new Int32Array(N)
+  let mainId = 1, maxCompSize = 0
+  for (let i = 0; i < N; i++) {
+    if (!occ[i] || label[i]) continue
+    const cid = compVoxels.length
+    let head = 0, tail = 0
+    label[i] = cid
+    bfsQ[tail++] = i
+    while (head < tail) {
+      const cur = bfsQ[head++]
+      const z = cur % size
+      const xy = (cur - z) / size
+      const x = xy % size
+      const y = (xy - x) / size
+      if (x > 0 && occ[cur - size] && !label[cur - size]) { label[cur - size] = cid; bfsQ[tail++] = cur - size }
+      if (x + 1 < size && occ[cur + size] && !label[cur + size]) { label[cur + size] = cid; bfsQ[tail++] = cur + size }
+      if (y > 0 && occ[cur - N2] && !label[cur - N2]) { label[cur - N2] = cid; bfsQ[tail++] = cur - N2 }
+      if (y + 1 < size && occ[cur + N2] && !label[cur + N2]) { label[cur + N2] = cid; bfsQ[tail++] = cur + N2 }
+      if (z > 0 && occ[cur - 1] && !label[cur - 1]) { label[cur - 1] = cid; bfsQ[tail++] = cur - 1 }
+      if (z + 1 < size && occ[cur + 1] && !label[cur + 1]) { label[cur + 1] = cid; bfsQ[tail++] = cur + 1 }
+    }
+    const list = bfsQ.slice(0, tail)
+    compVoxels.push(list)
+    if (tail > maxCompSize) { maxCompSize = tail; mainId = cid }
+  }
+
+  const totalComps = compVoxels.length - 1
+  if (totalComps > 1) {
+    const allowed = new Uint8Array(N)
+    for (let y = 0; y < size; y++)
+      for (let x = 0; x < size; x++) if (a[y][x]) {
+        const base = (y * size + x) * size
+        for (let z = 0; z < size; z++) if (b[y][z]) allowed[base + z] = 1
+      }
+
+    const merged = new Uint8Array(totalComps + 1)
+    merged[mainId] = 1
+    let remaining = totalComps - 1
+
+    const bridgeOcc = new Uint8Array(N)
+    const dist = new Int16Array(N).fill(32767)
+    const parent = new Int32Array(N).fill(-1)
+    const buckets = [[]]
+    let minD = 0
+
+    const pushZero = idx => {
+      if (dist[idx] === 0) return
+      dist[idx] = 0
+      parent[idx] = -1
+      buckets[0].push(idx)
+      minD = 0
+    }
+    for (const v of compVoxels[mainId]) pushZero(v)
+
+    while (remaining > 0) {
+      while (minD < buckets.length && (!buckets[minD] || buckets[minD].length === 0)) minD++
+      if (minD >= buckets.length) break
+      const cur = buckets[minD].pop()
+      if (minD > dist[cur]) continue
+
+      const cid = label[cur]
+      if (cid > 0 && !merged[cid]) {
+        merged[cid] = 1
+        remaining--
+        // 先完整回溯最短桥路径，再写入桥体素与 2×2/3×2 陶瓷立肋（严格限于允许格网 A∩B 内），避免细丝感
+        const path = []
+        for (let p = parent[cur]; p >= 0 && dist[p] > 0; p = parent[p]) path.push(p)
+        for (const p of path) {
+          if (!occ[p]) { occ[p] = 1; bridgeOcc[p] = 1 }
+          pushZero(p)
+          const pz = p % size, pxy = (p - pz) / size, px = pxy % size, py = (pxy - px) / size
+          for (const [dx, dy, dz] of [[1, 0, 0], [0, 0, 1], [1, 0, 1], [-1, 0, 0], [0, 0, -1], [0, 1, 0]]) {
+            const nx = px + dx, ny = py + dy, nz = pz + dz
+            if (nx < 0 || nx >= size || ny < 0 || ny >= size || nz < 0 || nz >= size) continue
+            const q = (ny * size + nx) * size + nz
+            if (allowed[q] && !occ[q]) {
+              occ[q] = 1
+              bridgeOcc[q] = 1
+              pushZero(q)
+            }
+          }
+        }
+        for (const v of compVoxels[cid]) pushZero(v)
+        continue
+      }
+
+      const dCur = minD
+      const z = cur % size
+      const xy = (cur - z) / size
+      const x = xy % size
+      const y = (xy - x) / size
+      const nd = dCur + 1
+      const step = (n) => {
+        if (!allowed[n] || nd >= dist[n]) return
+        dist[n] = nd
+        parent[n] = cur
+        if (!buckets[nd]) buckets[nd] = []
+        buckets[nd].push(n)
+      }
+      if (x > 0) step(cur - size)
+      if (x + 1 < size) step(cur + size)
+      if (y > 0) step(cur - N2)
+      if (y + 1 < size) step(cur + N2)
+      if (z > 0) step(cur - 1)
+      if (z + 1 < size) step(cur + 1)
+    }
+
+    const canBridgeBox = (x, y, z, w, h, d) => {
+      if (x + w > size || y + h > size || z + d > size) return false
+      for (let yy = y; yy < y + h; yy++)
+        for (let xx = x; xx < x + w; xx++) {
+          const base = (yy * size + xx) * size
+          for (let zz = z; zz < z + d; zz++) if (!bridgeOcc[base + zz]) return false
+        }
+      return true
+    }
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const base = (y * size + x) * size
+      for (let z = 0; z < size; z++) {
+        if (!bridgeOcc[base + z]) continue
+        let w = 1, h = 1, d = 1
+        while (w < 12 && canBridgeBox(x, y, z, w + 1, h, d)) w++
+        while (d < 12 && canBridgeBox(x, y, z, w, h, d + 1)) d++
+        while (h < 12 && canBridgeBox(x, y, z, w, h + 1, d)) h++
+        for (let yy = y; yy < y + h; yy++)
+          for (let xx = x; xx < x + w; xx++) {
+            const b2 = (yy * size + xx) * size
+            bridgeOcc.fill(0, b2 + z, b2 + z + d)
+          }
+        pieces.push({ x, y, z, w, h, d, tone: 0.36 + random() * 0.32 })
+      }
     }
   }
   return pieces
@@ -498,15 +766,18 @@ function distanceField(bin, T, maxR) {
   return dist
 }
 
-// 在球形体素域内计算严格零溢影外壳 + 极窄贴边补全，并贪心合并为轻盈互不重叠的 3D 长方体群。
+// 在体素域内计算严格零溢影核心 + 极窄贴边补全，并按实际包络自适应放大到接近 1:1 投影尺度（互不重叠）。
 export function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {}) {
-  const T = 62, G = 80
+  const T = 72, G = 88
   const tHalf = (T - 1) / 2, gHalf = (G - 1) / 2
   const n = grids.length
   const bins = grids.map(g => downsample(g, T))
-  const scanHalo = maxHalo + 0.65
+  const resScale = T / 62
+  const haloLimit = maxHalo * resScale
+  const scanHalo = (maxHalo + 0.65) * resScale
   const dists = bins.map(b => distanceField(b, T, Math.ceil(scanHalo)))
 
+  // occ: 1 = 零溢影核心体素, 2 = 紧贴边缘补全体素（独立小块合并，避免膨胀糊住细笔画缝隙）
   const occ = new Uint8Array(G * G * G)
   const haloList = []
   const covered = bins.map(() => new Uint8Array(T * T))
@@ -560,7 +831,7 @@ export function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {})
   haloList.sort((a, b) => (a.maxD - b.maxD) || (a.sumD - b.sumD))
   for (const h of haloList) {
     const cx = h.x - gHalf, cy = h.y - gHalf, cz = h.z - gHalf
-    const strictPhase = h.maxD <= maxHalo
+    const strictPhase = h.maxD <= haloLimit
     let useful = false
     for (let k = 0; k < n; k++) {
       if (!strictPhase && fgHit[k] / fgTotal[k] >= 0.86) continue
@@ -570,7 +841,7 @@ export function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {})
       if (bins[k][v * T + u] && !covered[k][v * T + u]) { useful = true; break }
     }
     if (useful) {
-      occ[h.idx] = 1
+      occ[h.idx] = 2
       markVoxel(cx, cy, cz)
     }
   }
@@ -578,36 +849,35 @@ export function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {})
   const random = randomSequence(seed)
   const used = new Uint8Array(G * G * G)
   const rem = covered.map(c => c.slice())
-  const pieces = []
-  const sc = size / G
+  const rawPieces = []
 
-  const canBox = (x, y, z, w, h, d) => {
+  const canBox = (x, y, z, w, h, d, kind) => {
     if (x < 0 || y < 0 || z < 0 || x + w > G || y + h > G || z + d > G) return false
     for (let k = z; k < z + d; k++) for (let j = y; j < y + h; j++) {
       const base = (k * G + j) * G
-      for (let i = x; i < x + w; i++) if (!occ[base + i] || used[base + i]) return false
+      for (let i = x; i < x + w; i++) if (occ[base + i] !== kind || used[base + i]) return false
     }
     return true
   }
 
-  function grow(sx, sy, sz) {
+  function grow(sx, sy, sz, kind) {
     let x = sx, y = sy, z = sz, w = 1, h = 1, d = 1
-    const maxW = 2 + Math.floor(random() * 4)
-    const maxH = 2 + Math.floor(random() * 5)
-    const maxD = 2 + Math.floor(random() * 4)
+    const maxW = kind === 1 ? 2 + Math.floor(random() * 4) : 2
+    const maxH = kind === 1 ? 2 + Math.floor(random() * 5) : 2
+    const maxD = kind === 1 ? 2 + Math.floor(random() * 4) : 2
     let grew = true
     while (grew) {
       grew = false
       for (const ax of [0, 1, 2]) {
         if (ax === 0 && w < maxW) {
-          if (canBox(x, y, z, w + 1, h, d)) { w++; grew = true }
-          else if (canBox(x - 1, y, z, w + 1, h, d)) { x--; w++; grew = true }
+          if (canBox(x, y, z, w + 1, h, d, kind)) { w++; grew = true }
+          else if (canBox(x - 1, y, z, w + 1, h, d, kind)) { x--; w++; grew = true }
         } else if (ax === 1 && h < maxH) {
-          if (canBox(x, y, z, w, h + 1, d)) { h++; grew = true }
-          else if (canBox(x, y - 1, z, w, h + 1, d)) { y--; h++; grew = true }
+          if (canBox(x, y, z, w, h + 1, d, kind)) { h++; grew = true }
+          else if (canBox(x, y - 1, z, w, h + 1, d, kind)) { y--; h++; grew = true }
         } else if (ax === 2 && d < maxD) {
-          if (canBox(x, y, z, w, h, d + 1)) { d++; grew = true }
-          else if (canBox(x, y, z - 1, w, h, d + 1)) { z--; d++; grew = true }
+          if (canBox(x, y, z, w, h, d + 1, kind)) { d++; grew = true }
+          else if (canBox(x, y, z - 1, w, h, d + 1, kind)) { z--; d++; grew = true }
         }
       }
     }
@@ -627,32 +897,58 @@ export function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {})
         }
       }
     }
-    pieces.push({ x: x * sc, y: y * sc, z: z * sc, w: w * sc, h: h * sc, d: d * sc, tone: random() })
+    rawPieces.push({ x, y, z, w, h, d, tone: random() })
   }
 
-  const occV = []
-  for (let z = 0; z < G; z++) for (let y = 0; y < G; y++) {
-    const base = (z * G + y) * G
-    for (let x = 0; x < G; x++) if (occ[base + x]) occV.push([x, y, z])
-  }
-  for (let i = occV.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    const tmp = occV[i]; occV[i] = occV[j]; occV[j] = tmp
-  }
-  for (const [x, y, z] of occV) {
-    if (used[(z * G + y) * G + x]) continue
-    const cx = x - gHalf, cy = y - gHalf, cz = z - gHalf
-    let needed = false
-    for (let m = 0; m < n; m++) {
-      const mk = M[m]
-      const u = Math.round(mk.m0 * cx + mk.m1 * cy + mk.m2 * cz + tHalf)
-      const v = Math.round(mk.m3 * cx + mk.m4 * cy + mk.m5 * cz + tHalf)
-      if (rem[m][v * T + u]) { needed = true; break }
+  for (const kind of [1, 2]) {
+    const occV = []
+    for (let z = 0; z < G; z++) for (let y = 0; y < G; y++) {
+      const base = (z * G + y) * G
+      for (let x = 0; x < G; x++) if (occ[base + x] === kind) occV.push([x, y, z])
     }
-    if (needed) grow(x, y, z)
+    for (let i = occV.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1))
+      const tmp = occV[i]; occV[i] = occV[j]; occV[j] = tmp
+    }
+    for (const [x, y, z] of occV) {
+      if (used[(z * G + y) * G + x]) continue
+      const cx = x - gHalf, cy = y - gHalf, cz = z - gHalf
+      let needed = false
+      for (let m = 0; m < n; m++) {
+        const mk = M[m]
+        const u = Math.round(mk.m0 * cx + mk.m1 * cy + mk.m2 * cz + tHalf)
+        const v = Math.round(mk.m3 * cx + mk.m4 * cy + mk.m5 * cz + tHalf)
+        if (rem[m][v * T + u]) { needed = true; break }
+      }
+      if (needed) grow(x, y, z, kind)
+    }
   }
 
-  // 计算每面笔画覆盖率供展示或校验
+  // 根据实际占用包络自适应放大至接近 1:1 目标尺寸（同时严格留在 [0, size]³ 网格内，避免旧版缩水 22%）
+  let maxHalf = G * 0.5
+  if (rawPieces.length) {
+    maxHalf = 1
+    for (const p of rawPieces) {
+      maxHalf = Math.max(
+        maxHalf,
+        Math.abs(p.x - G * 0.5), Math.abs(p.x + p.w - G * 0.5),
+        Math.abs(p.y - G * 0.5), Math.abs(p.y + p.h - G * 0.5),
+        Math.abs(p.z - G * 0.5), Math.abs(p.z + p.d - G * 0.5)
+      )
+    }
+  }
+  const sc = Math.min(size / T, (size - 2) / (2 * maxHalf))
+  const off = size * 0.5 - G * 0.5 * sc
+  const pieces = rawPieces.map(p => ({
+    x: p.x * sc + off,
+    y: p.y * sc + off,
+    z: p.z * sc + off,
+    w: p.w * sc,
+    h: p.h * sc,
+    d: p.d * sc,
+    tone: p.tone
+  }))
+
   const recalls = bins.map((bin, k) => {
     let hit = 0, tot = 0
     for (let i = 0; i < bin.length; i++) if (bin[i]) { tot++; if (covered[k][i]) hit++ }
@@ -993,7 +1289,7 @@ export function buildTriOptimized(grids, { seed = 2026, maxBleed = 2.6 } = {}) {
 
   const perms = [[0, 1, 2], [0, 2, 1], [1, 2, 0]]
   const coarseAngles = [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5]
-  const scaleVals = [0.64, 0.72, 0.80, 0.88, 0.94, 1.0]
+  const scaleVals = [0.64, 0.70, 0.76, 0.82, 0.88, 0.94, 1.0]
   const shiftVals = [-1, -0.5, 0, 0.5, 1]
   const cardinalBonus = (a0, a1, a2) => (a0 % 90 === 0 && a1 % 90 === 0 && a2 % 90 === 0) ? 0.006 : 0
 
@@ -1009,7 +1305,7 @@ export function buildTriOptimized(grids, { seed = 2026, maxBleed = 2.6 } = {}) {
     const top = []
     let bestCard = { sc: -1, ang: [0, 0, 0] }
 
-    // 1. 32 位位掩码毫秒级全空间粗筛（同时保留最优 90° 正交姿态与前 3 组连续姿态）
+    // 1. 32 位位掩码毫秒级全空间粗筛（同时保留最优 90° 正交姿态与前 4 组连续姿态）
     for (let i = 0; i < 16; i++) {
       const m0 = p0[i].bits, c0 = p0[i].a % 90 === 0
       for (let j = 0; j < 16; j++) {
@@ -1018,10 +1314,10 @@ export function buildTriOptimized(grids, { seed = 2026, maxBleed = 2.6 } = {}) {
           const isCard = c01 && (p2[k].a % 90 === 0)
           const sc = evalOrthoBits(m0, m1, p2[k].bits) + (isCard ? 0.006 : 0)
           if (isCard && sc > bestCard.sc) bestCard = { sc, ang: [p0[i].a, p1[j].a, p2[k].a] }
-          if (top.length < 3 || sc > top[top.length - 1].sc) {
+          if (top.length < 4 || sc > top[top.length - 1].sc) {
             top.push({ sc, ang: [p0[i].a, p1[j].a, p2[k].a] })
             top.sort((x, y) => y.sc - x.sc)
-            if (top.length > 3) top.length = 3
+            if (top.length > 4) top.length = 4
           }
         }
       }
@@ -1423,8 +1719,9 @@ const SPECS = [
   {
     id: 'shanshui',
     title: '山水',
-    craft: '天青叠石',
+    craft: '青灰叠石',
     mode: 'dual',
+    connected: true,
     maxDegrees: 90,
     labels: ['山', '水'],
     mats: DUAL_MATS,
@@ -1435,7 +1732,7 @@ const SPECS = [
   {
     id: 'fengyue',
     title: '风月',
-    craft: '竹露竖简',
+    craft: '苍苔竖简',
     mode: 'dual',
     maxDegrees: 90,
     labels: ['风', '月'],
@@ -1447,7 +1744,7 @@ const SPECS = [
   {
     id: 'linyu',
     title: '林雨',
-    craft: '晴岚云层',
+    craft: '雾岚云层',
     mode: 'dual',
     maxDegrees: 90,
     labels: ['林', '雨'],
@@ -1459,7 +1756,7 @@ const SPECS = [
   {
     id: 'chunqiu',
     title: '春秋',
-    craft: '浅棠裁玉',
+    craft: '素陶裁玉',
     mode: 'dual',
     maxDegrees: 90,
     labels: ['春', '秋'],
@@ -1471,7 +1768,7 @@ const SPECS = [
   {
     id: 'riyueming',
     title: '日月明',
-    craft: '晨玉三面',
+    craft: '月白三面',
     mode: 'tri',
     maxDegrees: 180,
     labels: ['日', '月', '明'],
@@ -1489,7 +1786,7 @@ function materialize(spec) {
     const silhouettes = spec.glyphKeys.map(k => raster(GLYPHS[k]))
     const blocks = spec.mode === 'tri'
       ? buildTri(silhouettes, spec.buildOpts)
-      : buildDual(silhouettes, spec.buildOpts)
+      : (spec.connected ? buildDualConnected(silhouettes, spec.buildOpts) : buildDual(silhouettes, spec.buildOpts))
     built = {
       ...spec,
       rigid: true,

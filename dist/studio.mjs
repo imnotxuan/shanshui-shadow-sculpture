@@ -9,38 +9,56 @@ export function surface(canvas, width, height, scale, x = 0, y = 0) {
   return ctx
 }
 
-// 以实物高度为单位。墙面在世界坐标 z = -distance，正 z 朝向观众。
+// 以实物高度为单位。雕塑居中于世界原点，暖白哑光纸幕位于右侧并以 γ = β/2 微微迎向平行侧光：
+// 在该倾角下平行光投落到纸幕上的横向比例 cos(γ)/cos(β-γ) ≡ 1.000，消除旧版 +30% 横向拉伸畸变。
 export function stageLayout(w, h, pixelRatio = 1) {
   const ratio = w / h
   const vertical = Math.max(0, Math.min(1, (1.14 - ratio) / 0.65))
   const compact = w <= 620 && w < h
-  const height = Math.min(h * 0.378, w * (0.262 + 0.118 * vertical))
-  const cx = w * (0.315 - 0.008 * vertical)
-  const cy = h * (0.478 + 0.088 * vertical) - (compact ? Math.max(26, 90 - 0.075 * h) : 0)
-  const wx = w * (0.692 + 0.006 * vertical)
+  const height = Math.min(h * 0.375, w * (0.258 + 0.118 * vertical))
+  const cx = w * (0.295 - 0.012 * vertical)
+  const cy = h * (0.486 + 0.082 * vertical) - (compact ? Math.max(24, 88 - 0.072 * h) : 0)
+  const wx = w * (0.694 + 0.008 * vertical)
   const elevation = 1 - (1 - vertical) ** 2.35
-  const beta = 0.688 - 0.254 * elevation
-  const tilt = 0.10 + 0.36 * elevation
-  const focal = height * 11
+  const beta = 0.62 - 0.22 * elevation
+  const tilt = 0.095 + 0.34 * elevation
+  const focal = height * 11.5
   const co = Math.cos(tilt), si = Math.sin(tilt)
   const distance = (wx - cx) / (Math.tan(beta) - (wx - cx) * co / focal)
+  const tanHalfBeta = Math.tan(beta * 0.5)
+
   function camera(x, y, z) {
     const perspective = focal / (focal + y * si - z * co)
     return [cx + x * perspective, cy + (y * co + z * si) * perspective]
   }
   const unit = height / size
-  const wall = (u, y) => camera(distance * Math.tan(beta) + u * unit / Math.cos(beta), y * unit, -distance)
+  const wall = (u, y) => camera(
+    distance * Math.tan(beta) + u * unit,
+    y * unit,
+    -distance + u * unit * tanHalfBeta
+  )
   const wy = wall(0, 0)[1]
-  const baseY = cy + height * (0.725 + 0.095 * elevation)
-  const horizon = Math.min(baseY - 0.025 * height, h * (0.735 - 0.050 * vertical))
+  const baseY = cy + height * (0.71 + 0.09 * elevation)
+  const horizon = Math.min(baseY - 0.03 * height, h * (0.742 - 0.048 * vertical))
+
+  // 纸幕四角的真实三维透视坐标（略大于 120×120 投影域，留出柔和哑光纸边）
+  const padU = size * (0.74 - 0.07 * vertical)
+  const padV = size * (0.74 - 0.05 * vertical)
+  const screenQuad = [
+    wall(-padU, -padV),
+    wall(padU, -padV),
+    wall(padU, padV),
+    wall(-padU, padV)
+  ]
+
   return {
     w, h, cx, cy, wx, wy, beta, tilt, focal, camera, wall, unit, height, baseY, horizon, vertical,
+    screenQuad,
     scale: Math.min(pixelRatio, 2, 2450 / Math.max(w, h))
   }
 }
 
 const clamp = x => Math.max(0, Math.min(1, x))
-function smooth(x) { x = clamp(x); return x * x * (3 - 2 * x) }
 function stops(g, colors) {
   for (let i = 0; i < colors.length; i++) g.addColorStop(i / (colors.length - 1), colors[i])
   return g
@@ -56,7 +74,6 @@ function pool(ctx, x, y, rx, ry, colors, tilt = 0) {
   ctx.restore()
 }
 
-// 细腻的晨光矿物质灰泥噪声，仅在画幅改变或切换作品色调时生成。
 function noiseTable(random) {
   const data = Float32Array.from({ length: 65536 }, () => random() - 0.5)
   return (x, y) => {
@@ -66,53 +83,40 @@ function noiseTable(random) {
   }
 }
 
-function daylightWall(ctx, s, tint = [0.95, 0.985, 0.975]) {
+// 克制的深灰展厅墙面与深石板地面：仅保留极柔和的左侧自然光衰减与微不可察的哑光颗粒，绝无杂乱纹理或抢眼眩光。
+function charcoalGallery(ctx, s) {
   const { width: w, height: h } = ctx.canvas
   const random = randomSequence(37852)
   const n = noiseTable(random)
   const px = ctx.createImageData(w, h)
   const scale = w / s.w
-  const dx = s.wx * scale, dy = s.wy * scale, horizon = s.horizon * scale
-  const radiusX = Math.max(s.height * 1.18, w / scale * 0.275) * scale
-  const radiusY = Math.max(s.height * 1.06, s.h * 0.39) * scale
-  const [tr, tg, tb] = tint
+  const horizon = s.horizon * scale
+  const screenX = s.wx * scale
   const p = px.data
 
   for (let y = 0, k = 0; y < h; y++) {
-    const v = (y - dy) / radiusY
     const above = y < horizon
-    const floor = (y - horizon) / Math.max(1, h - horizon)
-    const wallCrease = above ? 1 - 0.055 * Math.exp((y - horizon) / (h * 0.055)) : 1
-    const floorFade = above ? 1 : Math.exp(-floor * 1.35)
+    const yn = y / Math.max(1, h)
+    const floorT = above ? 0 : (y - horizon) / Math.max(1, h - horizon)
+    const crease = above ? 1 - 0.14 * Math.exp((y - horizon) / (h * 0.042)) : 1
     for (let x = 0; x < w; x++) {
-      const u = (x - dx) / radiusX, along = x / w
-      const r = Math.sqrt((u + 0.14 * v) * (u + 0.14 * v) + v * v)
-      const paper = n(x * 0.025, y * 0.027) * 0.55 + n(x * 0.075, y * 0.085) * 0.35
-      const grain = random() - 0.5
-      const fine = n(x * 0.34, y * 0.38)
-      const patches = n(x * 0.0045, y * 0.0055) * 0.028 + n(x * 0.011, y * 0.013) * 0.024
-      const tex = paper * 2.4 + fine * 1.3 + grain * 1.6
-
+      const xn = x / Math.max(1, w)
+      const grain = (random() - 0.5) * 1.4 + n(x * 0.18, y * 0.18) * 0.9
       if (above) {
-        const beam = smooth((1.06 - r) * 1.85)
-        const diffuse = Math.exp(-1.25 * r * r)
-        const scattered = Math.exp(-0.36 * (u * u + v * v))
-        const windowSweep = 0.045 * Math.exp(-1.1 * (v - 0.26 * u + 0.18) ** 2) * (1 - along * 0.7)
-        const vignette = 1 - 0.05 * Math.abs(along - 0.52) - 0.03 * (y / h)
-        const light = clamp(0.845 * vignette + 0.085 * beam + 0.075 * diffuse + 0.045 * scattered + windowSweep)
-        const lum = light * wallCrease * (1 + patches) * 255
-        const sunWarm = (beam * 0.5 + diffuse * 0.5) * 5.2
-        p[k++] = clamp((lum * tr + sunWarm + tex) / 255) * 255
-        p[k++] = clamp((lum * tg + sunWarm * 0.75 + tex) / 255) * 255
-        p[k++] = clamp((lum * tb + sunWarm * 0.25 + tex) / 255) * 255
+        // 左侧微弱侧光平缓过渡到右侧深灰背景，让暖白纸幕与灰绿釉陶瓷自然浮现
+        const sideGrad = Math.exp(-1.55 * (xn - 0.14) ** 2 - 1.2 * (yn - 0.34) ** 2)
+        const base = (27 + 10.5 * sideGrad - 4.5 * yn) * crease + grain
+        p[k++] = clamp(base / 255) * 255
+        p[k++] = clamp((base + 2.2) / 255) * 255
+        p[k++] = clamp((base + 3.4) / 255) * 255
         p[k++] = 255
       } else {
-        const bounce = 0.48 * Math.exp(-3.4 * u * u) + 0.38 * Math.exp(-0.7 * u * u)
-        const stone = n(x * 0.018, y * 0.22) * 0.035 + n(x * 0.035, y * 0.36) * 0.025
-        const lum = (202 + 24 * floorFade + 15 * bounce * floorFade) * (1 + stone)
-        p[k++] = clamp((lum * (tr * 0.985) + tex * 1.15) / 255) * 255
-        p[k++] = clamp((lum * (tg * 0.992) + tex * 1.15) / 255) * 255
-        p[k++] = clamp((lum * (tb * 0.995) + tex * 1.15) / 255) * 255
+        const dxPaper = (x - screenX) / Math.max(1, s.height * scale * 1.15)
+        const paperBounce = 6.5 * Math.exp(-1.3 * dxPaper * dxPaper) * Math.exp(-floorT * 2.6)
+        const base = 23.5 - 6.5 * floorT + paperBounce * 0.65 + grain * 0.9
+        p[k++] = clamp((base + paperBounce * 0.35) / 255) * 255
+        p[k++] = clamp((base + 1.5 + paperBounce * 0.25) / 255) * 255
+        p[k++] = clamp((base + 2.4) / 255) * 255
         p[k++] = 255
       }
     }
@@ -120,21 +124,102 @@ function daylightWall(ctx, s, tint = [0.95, 0.985, 0.975]) {
   ctx.putImageData(px, 0, 0)
 }
 
-// 轻盈素白石质悬台：纤薄比例、柔和天青漫射底影与丝缎银青细边。
+// 暖白哑光纸幕（第一眼视觉主体）：严格对齐三维 wall() 投影平面，带纤细立框厚度与克制纸肌理。
+function paperScreen(ctx, s, tint = [0.945, 0.925, 0.886]) {
+  const [tl, tr, br, bl] = s.screenQuad
+  const sw = Math.hypot(tr[0] - tl[0], tr[1] - tl[1])
+  const thick = Math.max(3, Math.min(6, sw * 0.013))
+  const [trc, tgc, tbc] = tint
+
+  ctx.save()
+
+  // 1. 纸幕背后投向深灰墙面的柔和建筑落影（方向与左前侧光一致，偏右下）
+  ctx.save()
+  ctx.shadowColor = 'rgba(4, 6, 7, 0.56)'
+  ctx.shadowBlur = Math.max(18, sw * 0.085)
+  ctx.shadowOffsetX = Math.max(10, sw * 0.036)
+  ctx.shadowOffsetY = Math.max(8, sw * 0.028)
+  ctx.beginPath()
+  ctx.moveTo(tl[0], tl[1]); ctx.lineTo(tr[0], tr[1]); ctx.lineTo(br[0], br[1]); ctx.lineTo(bl[0], bl[1])
+  ctx.closePath()
+  ctx.fillStyle = '#181a1c'
+  ctx.fill()
+  ctx.restore()
+
+  // 2. 纸幕面向雕塑的左侧窄立边厚度（克制的深炭色哑光木框）
+  ctx.beginPath()
+  ctx.moveTo(tl[0] - thick, tl[1] + 1)
+  ctx.lineTo(tl[0], tl[1])
+  ctx.lineTo(bl[0], bl[1])
+  ctx.lineTo(bl[0] - thick, bl[1] - 1)
+  ctx.closePath()
+  ctx.fillStyle = '#2d3133'
+  ctx.fill()
+
+  // 3. 暖白哑光纸面（柔和均匀的侧光过渡，无刺眼白斑光圈）
+  ctx.save()
+  ctx.beginPath()
+  ctx.moveTo(tl[0], tl[1]); ctx.lineTo(tr[0], tr[1]); ctx.lineTo(br[0], br[1]); ctx.lineTo(bl[0], bl[1])
+  ctx.closePath()
+  ctx.clip()
+
+  const r1 = Math.round(trc * 255), g1 = Math.round(tgc * 255), b1 = Math.round(tbc * 255)
+  const r2 = Math.round(trc * 241), g2 = Math.round(tgc * 239), b2 = Math.round(tbc * 235)
+  const grad = ctx.createLinearGradient(tl[0], tl[1], br[0], br[1])
+  grad.addColorStop(0, `rgb(${r1}, ${g1}, ${b1})`)
+  grad.addColorStop(0.55, `rgb(${Math.round((r1 + r2) * 0.5)}, ${Math.round((g1 + g2) * 0.5)}, ${Math.round((b1 + b2) * 0.5)})`)
+  grad.addColorStop(1, `rgb(${r2}, ${g2}, ${b2})`)
+  ctx.fillStyle = grad
+  ctx.fillRect(Math.min(tl[0], bl[0]) - 2, Math.min(tl[1], tr[1]) - 2,
+    Math.max(tr[0], br[0]) - Math.min(tl[0], bl[0]) + 4,
+    Math.max(bl[1], br[1]) - Math.min(tl[1], tr[1]) + 4)
+
+  // 极轻微的哑光棉纸纤维质感（极低不透明度，绝不干扰墨影边缘）
+  const random = randomSequence(9104)
+  const minX = Math.min(tl[0], bl[0]), maxX = Math.max(tr[0], br[0])
+  const minY = Math.min(tl[1], tr[1]), maxY = Math.max(bl[1], br[1])
+  const area = (maxX - minX) * (maxY - minY)
+  const specks = Math.min(900, Math.floor(area * 0.0045))
+  for (let i = 0; i < specks; i++) {
+    const px = minX + random() * (maxX - minX)
+    const py = minY + random() * (maxY - minY)
+    const dark = random() > 0.45
+    ctx.fillStyle = dark ? 'rgba(92, 84, 72, 0.028)' : 'rgba(255, 253, 248, 0.04)'
+    ctx.fillRect(px, py, 1.2 + random() * 1.4, 0.9)
+  }
+
+  // 纸幕四边极淡的暗边收口，增强纸面立体贴合感
+  ctx.strokeStyle = 'rgba(46, 42, 36, 0.14)'
+  ctx.lineWidth = 1.2
+  ctx.stroke()
+  ctx.restore()
+
+  // 4. 纤细的外缘暗框线（与深灰墙面清晰分层）
+  ctx.beginPath()
+  ctx.moveTo(tl[0], tl[1]); ctx.lineTo(tr[0], tr[1]); ctx.lineTo(br[0], br[1]); ctx.lineTo(bl[0], bl[1])
+  ctx.closePath()
+  ctx.strokeStyle = 'rgba(12, 14, 15, 0.62)'
+  ctx.lineWidth = 1
+  ctx.stroke()
+
+  ctx.restore()
+}
+
+// 沉静深灰哑光石台：托住灰绿釉雕塑而不喧宾夺主，带微弱侧光倒角线与台面漫射影。
 function podium(ctx, { cx, height, baseY, vertical }) {
-  const radius = height * (0.62 - 0.098 * vertical)
-  const tilt = 0.142 + 0.245 * vertical
-  const depth = 0.142
+  const radius = height * (0.58 - 0.09 * vertical)
+  const tilt = 0.138 + 0.23 * vertical
+  const depth = 0.125
   ctx.save()
   ctx.translate(cx, baseY)
   ctx.scale(radius, radius)
 
-  // 轻盈浮空底影（偏天青灰，绝非沉重纯黑）
-  pool(ctx, 0.06, depth + 0.02, 1.48, tilt * 1.42, ['rgba(30,58,54,0.22)', 'rgba(38,66,62,0.08)', 'rgba(38,66,62,0)'])
-  pool(ctx, -0.44, depth + 0.04, 1.38, tilt * 1.18, ['rgba(34,62,58,0.12)', 'rgba(34,62,58,0)'])
+  // 台座落于深石板地面的沉稳环境影
+  pool(ctx, 0.08, depth + 0.025, 1.42, tilt * 1.45, ['rgba(0,0,0,0.52)', 'rgba(0,0,0,0.18)', 'rgba(0,0,0,0)'])
+  pool(ctx, -0.35, depth + 0.03, 1.25, tilt * 1.15, ['rgba(0,0,0,0.22)', 'rgba(0,0,0,0)'])
 
-  const rim = ['#c4ccc9', '#f4f7f6', '#d8dfdd', '#aeb8b5', '#ffffff', '#cfd7d5', '#eff3f2', '#bcc5c2']
-  const stone = ['#cfd6d4', '#e5eae8', '#dae0de', '#cdd4d2', '#dfe5e3', '#f1f5f4', '#dce2e0', '#c7cfcd']
+  const sideTone = ['#25292b', '#2d3234', '#222628', '#1a1d1f', '#171a1c', '#1c1f21']
+  const rimTone = ['#3b4143', '#495052', '#353a3c', '#262a2c', '#212527', '#2b3032']
 
   function ellipse(r, y, fill) {
     ctx.beginPath()
@@ -150,56 +235,42 @@ function podium(ctx, { cx, height, baseY, vertical }) {
     ellipse(r, y, g)
   }
 
-  cylinder(0.962, depth - 0.036, 0.032, ['#aebfba', '#cad8d4', '#b8c8c3', '#dce7e4', '#a7b9b4'])
-  cylinder(0.985, depth - 0.048, 0.011, rim)
-  cylinder(1, 0.010, depth - 0.056, stone)
-  cylinder(0.996, 0.003, 0.010, rim)
-  cylinder(1, 0, 0.006, ['#cedcd8', '#f6faf9', '#d7e3e0', '#ffffff', '#c8d7d3', '#eef5f3'])
+  cylinder(0.955, depth - 0.032, 0.030, ['#151819', '#1f2325', '#171a1b', '#121415'])
+  cylinder(1, 0.008, depth - 0.040, sideTone)
+  cylinder(0.998, 0, 0.009, rimTone)
 
-  // 素白磨砂台面 + 雕塑投落于台面的浅淡漫射影
-  ellipse(0.996, 0, stops(ctx.createLinearGradient(-1, -0.14, 0.85, 0.16),
-    ['#e5efec', '#f2f7f5', '#ebf3f1', '#f9fcfb', '#ffffff']))
-  pool(ctx, -0.04, 0.0, 0.72, tilt * 0.78, ['rgba(32,62,58,0.14)', 'rgba(38,68,64,0.06)', 'rgba(38,68,64,0)'])
+  // 深灰哑光石台面 + 雕塑下方克制的漫射影
+  ellipse(0.994, 0, stops(ctx.createLinearGradient(-1, -0.1, 0.9, 0.14),
+    ['#303537', '#2b3032', '#262a2c', '#212527']))
+  pool(ctx, 0.04, 0.0, 0.68, tilt * 0.74, ['rgba(8,10,11,0.44)', 'rgba(10,12,13,0.16)', 'rgba(10,12,13,0)'])
 
-  ctx.lineWidth = 0.0032
-  ctx.strokeStyle = 'rgba(255,255,255,0.78)'
-  ctx.beginPath(); ctx.ellipse(0, 0, 0.885, tilt * 0.885, 0, 0, Math.PI * 2); ctx.stroke()
-  ctx.strokeStyle = 'rgba(42,74,68,0.14)'
-  ctx.beginPath(); ctx.ellipse(0, 0, 0.878, tilt * 0.878, 0, 0, Math.PI * 2); ctx.stroke()
-
-  // 前缘柔亮日光反光
-  pool(ctx, 0.62, tilt * 0.72, 0.34, 0.022, ['rgba(255,255,255,0.68)', 'rgba(255,255,255,0)'], -tilt * 0.85)
+  // 极克制的内圈刻线与左前侧光边缘反光
+  ctx.lineWidth = 0.003
+  ctx.strokeStyle = 'rgba(232, 228, 220, 0.10)'
+  ctx.beginPath(); ctx.ellipse(0, 0, 0.89, tilt * 0.89, 0, 0, Math.PI * 2); ctx.stroke()
+  pool(ctx, -0.58, tilt * 0.68, 0.32, 0.018, ['rgba(236,232,224,0.16)', 'rgba(236,232,224,0)'], tilt * 0.72)
   ctx.restore()
 }
 
 export function drawRoom(container, s, work) {
-  const { w, h, wx, cx, cy, horizon, scale, height } = s
+  const { w, h, horizon, scale } = s
   const ctx = surface(container.querySelector('#room'), w, h, scale)
-  daylightWall(ctx, s, work?.theme?.wallTint)
+  charcoalGallery(ctx, s)
 
-  // 墙面与地面之间的细腻建筑交线
-  ctx.fillStyle = 'rgba(36, 62, 58, 0.13)'
-  ctx.fillRect(0, horizon, w, 0.85)
-  const base = ctx.createLinearGradient(0, horizon, 0, horizon + 10)
-  ctx.fillStyle = stops(base, ['rgba(36, 62, 58, 0.075)', 'rgba(36, 62, 58, 0)'])
-  ctx.fillRect(0, horizon, w, 10)
+  // 墙面与地面之间的克制建筑交线
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.34)'
+  ctx.fillRect(0, horizon, w, 1)
+  const base = ctx.createLinearGradient(0, horizon, 0, horizon + 12)
+  ctx.fillStyle = stops(base, ['rgba(0, 0, 0, 0.22)', 'rgba(0, 0, 0, 0)'])
+  ctx.fillRect(0, horizon, w, 12)
 
+  paperScreen(ctx, s, work?.theme?.wallTint)
   podium(ctx, s)
 
-  // 轻盈晨光微尘与柔和空气光晕（以柔边椭圆叠加，避免硬边光束折痕）
-  const air = surface(container.querySelector('#air'), w, h, scale)
-  pool(air, w * 0.24, h * 0.22, w * 0.42, h * 0.44, ['rgba(255,255,255,0.16)', 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0)'], 0.34)
-  pool(air, cx * 1.05, cy * 0.88, height * 1.25, height * 1.05, ['rgba(255,255,255,0.14)', 'rgba(255,255,255,0)'], 0.24)
-
-  const random = randomSequence(7812)
-  for (let i = 0; i < Math.min(w * h * 0.00024, 240); i++) {
-    const x = random() * w, y = random() * h
-    const distance = Math.abs(y - cy - 0.16 * (x - cx)) / height
-    const a = clamp(0.95 - distance) * random() * 0.42 * clamp((wx - x) / height + 0.15)
-    if (a < 0.04 || y > horizon) continue
-    const r = 0.4 + random() ** 3.5 * 1.1
-    air.fillStyle = 'rgba(255,255,255,' + a + ')'
-    air.beginPath(); air.arc(x, y, r, 0, Math.PI * 2); air.fill()
-    if (r > 1.05) pool(air, x, y, 4.2 * r, 4.2 * r, ['rgba(255,255,255,' + (a * 0.35) + ')', 'rgba(255,255,255,0)'])
+  // 清空空气叠加层：收掉浮尘和眩光，保持展厅画面干净克制
+  const airEl = container.querySelector('#air')
+  if (airEl) {
+    const air = surface(airEl, w, h, scale)
+    air.clearRect(0, 0, w, h)
   }
 }

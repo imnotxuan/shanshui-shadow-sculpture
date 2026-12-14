@@ -14,7 +14,7 @@ const gallery = get('gallery'), stage = get('stage')
 const range = get('angle'), play = get('play'), expand = get('expand')
 const gauge = range.parentElement
 const ticks = gauge.querySelector('.ticks'), readout = gauge.querySelector('output')
-const worksNav = get('works'), stopsBox = get('stops')
+const worksNav = get('works'), stopsBox = get('stops'), customBtn = get('customTrigger')
 const titleWrap = get('titleWrap'), titleEl = get('workTitle'), metaEl = get('workMeta'), sealGlyphs = get('sealGlyphs')
 const composer = get('composer'), customForm = get('customForm'), customText = get('customText')
 const glazePicker = get('glazePicker'), stylePicker = get('stylePicker')
@@ -38,7 +38,7 @@ let isComposing = false
 const polyBuf = new Float64Array(12)
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
-// 构建顶部五组内置作品 + 自定按钮
+// 构建抽屉内五组内置作品切换按钮
 const workButtons = new Map()
 for (const w of works) {
   const btn = document.createElement('button')
@@ -53,17 +53,7 @@ for (const w of works) {
   workButtons.set(w.id, btn)
 }
 
-const customBtn = document.createElement('button')
-customBtn.type = 'button'
-customBtn.id = 'customTrigger'
-customBtn.className = 'custom-btn'
-customBtn.setAttribute('aria-controls', 'composer')
-customBtn.setAttribute('aria-expanded', 'false')
-customBtn.title = '输入 2–4 个字实时生成纯刚体雕塑 (C)'
-customBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>自定`
 customBtn.onclick = () => setComposerOpen(composer.hidden)
-worksNav.append(customBtn)
-workButtons.set('custom', customBtn)
 
 // 构建釉色选择器
 const glazeButtons = new Map()
@@ -237,7 +227,7 @@ function applyTheme(work) {
   document.title = work.title + ' · 光影雕塑'
   const labels = work.stops.map(st => st.label).join('、')
   stage.setAttribute('aria-label',
-    `晨光照在悬浮于白石台上方的纯刚体${work.craft}雕塑上，绕球心 360° 旋转时可在墙面投射出${labels}。`)
+    `克制侧光照在深灰哑光石台上方的纯刚体${work.craft}雕塑上，绕球心 360° 旋转时可在右侧暖白哑光纸幕上投射出${labels}。`)
   renderSeal(work.title)
   for (const [id, btn] of workButtons) {
     if (id === work.id) btn.setAttribute('aria-current', 'true')
@@ -246,9 +236,19 @@ function applyTheme(work) {
 }
 
 function drawShadow(M) {
-  shadow.clearRect(s.wx - s.height * 1.25, s.wy - s.height * 1.25, s.height * 2.5, s.height * 2.5)
+  shadow.clearRect(0, 0, s.w, s.h)
   shadow.save()
-  shadow.globalAlpha = 0.85
+  // 将投影严格裁切在右侧暖白哑光纸幕平面内，避免大角度旋转时溢出到深灰墙面
+  const [tl, tr, br, bl] = s.screenQuad
+  shadow.beginPath()
+  shadow.moveTo(tl[0], tl[1])
+  shadow.lineTo(tr[0], tr[1])
+  shadow.lineTo(br[0], br[1])
+  shadow.lineTo(bl[0], bl[1])
+  shadow.closePath()
+  shadow.clip()
+
+  shadow.globalAlpha = 0.92
   shadow.beginPath()
   const blocks = activeWork.blocks
   for (let i = 0; i < blocks.length; i++) {
@@ -316,7 +316,8 @@ function resize() {
   s = stageLayout(stage.clientWidth, stage.clientHeight, window.devicePixelRatio)
   drawRoom(stage, s, activeWork)
   shadow = surface(shade, s.w, s.h, s.scale)
-  shade.style.filter = 'blur(' + Math.max(0.95, s.height * 0.0052) + 'px)'
+  // 克制的光学半影软边：平滑 120×120 斜边阶梯的同时保住细笔画、蝴蝶触角与宋体撇锋
+  shade.style.filter = 'blur(' + Math.max(0.68, s.height * 0.0031) + 'px)'
   renderer.resize(s)
   paintQuat(currentQ, onTour ? tourDeg : null)
 }

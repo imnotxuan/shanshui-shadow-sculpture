@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   works, blocks, silhouettes, size,
+  buildDual, buildDualConnected, analyzeConnectivity,
   createCustomWork, buildRigidSO3, buildTriOptimized, imageRgbaToGrid, isPictographic,
   mat3ToQuat, quatToMat3, mul3, rotX, rotY, rotZ,
   lightMatrix, projectShadow, projectShadowRect, projectBoxZonogon
@@ -300,6 +301,38 @@ test('buildTriOptimized preserves Sun, Crescent Moon, and Star with >= 90% recal
     if (x >= size / 2 && y >= size / 2) bottomRight++
   }
   assert.ok(bottomRight > topLeft * 3, `crescent orientation wrong: bottomRight=${bottomRight}, topLeft=${topLeft}`)
+})
+
+test('buildDualConnected reduces 山水 6-connected components to 1 with zero pixel diff on both shadows and no volume bloat', () => {
+  const shanshui = works[0]
+  const [A, B] = shanshui.silhouettes
+  const opts = { seed: 852, minW: 5, spanW: 14, minH: 4, spanH: 18 }
+  const orig = buildDual([A, B], opts)
+  const conn = buildDualConnected([A, B], opts)
+  const oStat = analyzeConnectivity(orig)
+  const cStat = analyzeConnectivity(conn)
+
+  const diffPair = list => {
+    const pA = Array.from({ length: size }, () => new Uint8Array(size))
+    const pB = Array.from({ length: size }, () => new Uint8Array(size))
+    for (const b of list) for (let y = b.y; y < b.y + b.h; y++) {
+      pA[y].fill(1, b.x, b.x + b.w)
+      pB[y].fill(1, b.z, b.z + b.d)
+    }
+    let diffA = 0, diffB = 0
+    for (let y = 0; y < size; y++) for (let i = 0; i < size; i++) {
+      if (pA[y][i] !== A[y][i]) diffA++
+      if (pB[y][i] !== B[y][i]) diffB++
+    }
+    return { diffA, diffB }
+  }
+
+  assert.equal(cStat.overlap, 0)
+  assert.deepEqual(diffPair(orig), { diffA: 0, diffB: 0 })
+  assert.deepEqual(diffPair(conn), { diffA: 0, diffB: 0 })
+  assert.equal(cStat.components, 1)
+  assert.ok(cStat.components < oStat.components, `expected fewer components: ${cStat.components} vs ${oStat.components}`)
+  assert.ok(cStat.voxels <= oStat.voxels * 1.15, `expected no volume bloat: ${cStat.voxels} vs ${oStat.voxels}`)
 })
 
 test('createCustomWork rejects invalid character counts and empty glyphs', () => {

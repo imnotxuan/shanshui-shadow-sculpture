@@ -34,3 +34,20 @@ for (const [w, h] of [[320,568],[390,844],[430,932],[540,850],[620,670],[720,900
     assert.ok(minimum >= w * 0.025, 'minimum margin ' + minimum.toFixed(1) + 'px')
   })
 }
+
+test('angled matte paper screen keeps near 1:1 shadow aspect ratio across desktop viewports', () => {
+  for (const [w, h] of [[1024, 768], [1280, 800], [1440, 900], [1600, 900]]) {
+    const s = stageLayout(w, h, 2)
+    const [lx, ly] = s.wall(-50, 0)
+    const [rx, ry] = s.wall(50, 0)
+    const [tx, ty] = s.wall(0, -50)
+    const [bx, by] = s.wall(0, 50)
+    const spanX = Math.hypot(rx - lx, ry - ly)
+    const spanY = Math.hypot(bx - tx, by - ty)
+    const aspect = spanX / spanY
+    assert.ok(aspect >= 0.96 && aspect <= 1.07, `expected ~1:1 perspective aspect on ${w}×${h}, got ${aspect.toFixed(3)}`)
+    for (const [px, py] of s.screenQuad) {
+      assert.ok(px >= 0 && px <= w && py >= 0 && py <= h, `screenQuad out of bounds on ${w}×${h}`)
+    }
+  }
+})

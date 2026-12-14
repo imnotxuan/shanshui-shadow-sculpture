@@ -4,37 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>晨光集 · 纯刚体光影雕塑</title>
-  <meta name="description" content="一束晨光，纯刚体多面字影。任意方向 360° 绕球心旋转雕塑，或输入 2–4 个字实时生成纯刚体三维光影雕塑。">
-  <meta name="theme-color" content="#e6efec">
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjIgMzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iI2M4NWI0YSIvPgogIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNiIgaGVpZ2h0PSIyNCIgcng9IjEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmJmNGYxIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuODIiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5ZjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjU1Ij4KICAgIDxwYXRoIGQ9Ik02LjQgOC4ydjQuNmg5LjJWNy44TTExIDZ2Ni44bTAgMy4ydjcuNm0tNC42LTUuOGgxLjljMCAyLjMtLjcgMy45LTIgNC44bTUuOC00LjYgMy4zLTEuMW0tMy4xIDEuNWMuNiAyLjMgMS42IDMuNyAzLjQgNC4yIi8+CiAgPC9nPgo8L3N2Zz4K" type="image/svg+xml">
+  <meta name="description" content="一束侧光，暖白哑光纸幕与低饱和灰绿釉纯刚体光影雕塑。支持任意 360° 绕球心旋转及 2–4 字实时生成。">
+  <meta name="theme-color" content="#1b1e20">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjIgMzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iI2E4NGIzZSIvPgogIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxNiIgaGVpZ2h0PSIyNCIgcng9IjEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmJmNGYxIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuODIiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY5ZjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjU1Ij4KICAgIDxwYXRoIGQ9Ik02LjQgOC4ydjQuNmg5LjJWNy44TTExIDZ2Ni44bTAgMy4ydjcuNm0tNC42LTUuOGgxLjljMCAyLjMtLjcgMy45LTIgNC44bTUuOC00LjYgMy4zLTEuMW0tMy4xIDEuNWMuNiAyLjMgMS42IDMuNyAzLjQgNC4yIi8+CiAgPC9nPgo8L3N2Zz4K" type="image/svg+xml">
   <style>
 :root {
-  color-scheme: light;
-  --mist-ground: #e6efec;
-  --sun-wall: #f9fcfb;
-  --limestone: #d2dfdb;
-  --ink: #1b2f2c;
-  --ink-muted: #3d5652;
-  --accent: #166257;
-  --accent-soft: rgba(22, 98, 87, 0.11);
-  --hairline: rgba(27, 47, 44, 0.18);
-  --tick: rgba(27, 47, 44, 0.28);
-  --tick-major: rgba(27, 47, 44, 0.52);
-  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  color-scheme: dark;
+  --room-bg: #1b1e20;
+  --room-surface: rgba(28, 31, 34, 0.92);
+  --paper: #f1ece2;
+  --ink: #e7e3da;
+  --ink-muted: #969b98;
+  --ink-quiet: #7e8480;
+  --accent: #8da195;
+  --accent-soft: rgba(141, 161, 149, 0.16);
+  --hairline: rgba(231, 227, 218, 0.14);
+  --hairline-soft: rgba(231, 227, 218, 0.08);
+  --tick: rgba(231, 227, 218, 0.22);
+  --tick-major: rgba(231, 227, 218, 0.44);
+  --gutter: clamp(1.35rem, 4.2vw, 4.4rem);
   --script: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  background: var(--mist-ground);
+  background: var(--room-bg);
   color: var(--ink);
 }
 * { box-sizing: border-box; }
 body, h1, p { margin: 0; }
 main, #stage, canvas { position: absolute; inset: 0; }
-main { overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none; }
+main { overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none; background: var(--room-bg); }
 #stage { cursor: grab; touch-action: none; }
 #stage:active { cursor: grabbing; }
 canvas { pointer-events: none; }
 #shade { mix-blend-mode: multiply; }
-#air { mix-blend-mode: screen; }
+#air { display: none; }
 
 button {
   display: inline-flex; align-items: center; justify-content: center;
@@ -43,7 +45,7 @@ button {
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   transition: color .2s ease, background-color .2s ease, border-color .2s ease, opacity .2s ease;
 }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 svg { display: block; }
 
 header, footer {
@@ -51,232 +53,255 @@ header, footer {
   display: flex; align-items: center; justify-content: space-between;
   pointer-events: none; transition: opacity .35s ease;
 }
-button, .dial, .works, .composer { pointer-events: auto; }
+button, .dial, .composer, .header-actions { pointer-events: auto; }
 
 header {
-  top: max(env(safe-area-inset-top), clamp(.9rem, 4.2vh, 3.25rem));
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  top: max(env(safe-area-inset-top), clamp(1rem, 4vh, 3rem));
   gap: 1rem;
   z-index: 3;
 }
 .title {
-  display: flex; align-items: center; gap: .5rem; justify-self: start;
+  display: flex; align-items: center; gap: .55rem;
   min-width: 0;
 }
 h1 {
-  font: 500 clamp(1.75rem, 2.5vw, 2.5rem)/1.18 var(--script);
-  letter-spacing: .12em;
+  font: 400 clamp(1.65rem, 2.3vw, 2.3rem)/1.18 var(--script);
+  letter-spacing: .14em;
   color: var(--ink);
   white-space: nowrap;
 }
 .title.long h1 {
-  font-size: clamp(1.32rem, 1.9vw, 1.92rem);
-  letter-spacing: .07em;
+  font-size: clamp(1.28rem, 1.85vw, 1.82rem);
+  letter-spacing: .08em;
 }
-.seal { width: 1.12rem; height: auto; flex: none; opacity: .92; }
+.seal { width: 1.06rem; height: auto; flex: none; opacity: .88; }
 .title span {
-  margin-left: .55rem; padding-left: 1rem;
+  margin-left: .5rem; padding-left: .95rem;
   border-left: 1px solid var(--hairline);
-  color: var(--ink-muted); font-size: .875rem; line-height: 1.2;
+  color: var(--ink-muted); font-size: .84rem; line-height: 1.2;
   letter-spacing: .16em; white-space: nowrap;
 }
 
-/* 静谧无边框展签式作品切换栏 */
-.works {
-  display: flex; align-items: center; justify-content: center; gap: clamp(.2rem, 1.1vw, .95rem);
-  justify-self: center;
+.header-actions {
+  display: flex; align-items: center; gap: .35rem;
 }
-.works button {
-  position: relative;
-  min-width: 44px; min-height: 44px; padding: 0 .5rem;
-  font: 500 .96rem/1 var(--script); letter-spacing: .09em;
-  color: var(--ink-muted); white-space: nowrap; gap: .26rem;
-}
-.works button::after {
-  content: ""; position: absolute; left: .5rem; right: .5rem; bottom: 7px; height: 2px;
-  background: var(--accent); border-radius: 2px;
-  transform: scaleX(0); transform-origin: center;
-  transition: transform .24s cubic-bezier(.22, 1, .36, 1), background-color .24s ease;
-}
-.works button:hover { color: var(--ink); }
-.works button[aria-current="true"] { color: var(--accent); }
-.works button[aria-current="true"]::after { transform: scaleX(1); }
-.works .custom-btn {
-  margin-left: .25rem; padding-left: .78rem;
-  font-family: inherit; font-size: .875rem; font-weight: 500; letter-spacing: .08em;
-}
-.works .custom-btn::before {
-  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px;
-  width: 1px; background: var(--hairline);
-}
-.works .custom-btn svg { width: 14px; height: 14px; flex: none; opacity: .82; }
-.works .custom-btn[aria-expanded="true"] { color: var(--accent); }
-
-/* 轻盈悬浮自定字形输入框 */
-.composer {
-  position: absolute;
-  top: calc(max(env(safe-area-inset-top), clamp(.9rem, 4.2vh, 3.25rem)) + 54px);
-  left: 50%; transform: translateX(-50%);
-  width: min(calc(100vw - var(--gutter) * 2), 42rem);
-  padding: .75rem 1rem .65rem;
-  border-radius: 12px;
-  background: rgba(249, 252, 251, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(27, 47, 44, 0.14);
-  z-index: 4;
-  user-select: text; -webkit-user-select: text;
-}
-.composer[hidden] { display: none; }
-.composer-row {
-  display: flex; align-items: center; gap: .6rem; flex-wrap: nowrap;
-}
-.composer-label {
-  font-size: .85rem; color: var(--ink-muted); letter-spacing: .08em; white-space: nowrap;
-}
-#customText {
-  flex: 1; min-width: 0; height: 40px; padding: 0 .75rem;
-  border: 1px solid var(--hairline); border-radius: 8px;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink);
-  font: 500 1rem/1 var(--script); letter-spacing: .16em;
-}
-#customText::placeholder {
-  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  font-size: .875rem; font-weight: 400; letter-spacing: .04em;
-  color: rgba(61, 86, 82, 0.62);
-}
-#customText:focus { outline: none; border-color: var(--accent); background: #fff; }
-
-.glazes {
-  display: flex; align-items: center; gap: .18rem;
-}
-.glazes button {
-  min-width: 28px; min-height: 44px; padding: 0;
-  border-radius: 999px;
-}
-.glazes .swatch {
-  width: 15px; height: 15px; border-radius: 50%;
-  background: var(--sw);
-  border: 1.5px solid rgba(27, 47, 44, 0.18);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.glazes button:hover .swatch { transform: scale(1.15); }
-.glazes button[aria-checked="true"] .swatch {
-  transform: scale(1.15);
-  border-color: #fff;
-  box-shadow: 0 0 0 1.8px var(--sw);
-}
-
-.apply {
-  min-height: 40px; padding: 0 1.05rem; border-radius: 8px;
-  background: var(--accent); color: #f8fcfb;
-  font-size: .875rem; font-weight: 500; letter-spacing: .08em; white-space: nowrap;
-}
-.apply:hover { opacity: .9; }
-.dismiss {
-  min-width: 36px; min-height: 40px; margin-right: -.25rem;
+.menu-btn {
+  min-height: 44px; padding: 0 .82rem; gap: .46rem;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  background: rgba(28, 31, 34, 0.56);
   color: var(--ink-muted);
+  font-size: .84rem; font-weight: 400; letter-spacing: .1em; white-space: nowrap;
 }
-.dismiss svg { width: 18px; height: 18px; }
-.dismiss:hover { color: var(--ink); }
+.menu-btn svg { width: 15px; height: 15px; opacity: .85; flex: none; }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: rgba(231, 227, 218, 0.28);
+  background: rgba(36, 40, 44, 0.82);
+}
 
-.composer-foot {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: .75rem; margin-top: .45rem; padding-top: .45rem;
-  border-top: 1px solid rgba(27, 47, 44, 0.09);
-  min-height: 30px;
-}
-.samples {
-  display: flex; align-items: center; gap: .25rem; flex-wrap: wrap;
-  font-size: .8rem; color: var(--ink-muted);
-}
-.samples span { margin-right: .2rem; opacity: .78; }
-.samples button {
-  min-width: auto; min-height: 28px; padding: 0 .42rem; border-radius: 5px;
-  font: 500 .86rem/1 var(--script); letter-spacing: .04em; color: var(--ink-muted);
-}
-.samples button:hover { background: var(--accent-soft); color: var(--accent); }
-
-.mode-switch {
-  display: inline-flex; align-items: center; gap: .12rem; flex: none;
-  padding: 2px; border-radius: 7px;
-  background: rgba(27, 47, 44, 0.06);
-}
-.mode-switch button {
-  min-width: auto; min-height: 26px; padding: 0 .52rem; border-radius: 5px;
-  font-size: .78rem; font-weight: 500; letter-spacing: .04em;
-  color: var(--ink-muted); white-space: nowrap;
-}
-.mode-switch button[aria-checked="true"] {
-  background: #fff; color: var(--accent);
-  box-shadow: 0 1px 2px rgba(27, 47, 44, 0.08);
-}
-.composer-msg {
-  font-size: .8rem; color: var(--accent); margin-top: .3rem;
-}
-.composer-msg:empty { display: none; }
-.composer-msg.error { color: #a63a30; }
-
-#expand { justify-self: end; margin-right: -10px; color: var(--ink-muted); }
-#expand svg { height: 24px; width: 24px; }
-#expand:hover, #play:hover { color: var(--accent); }
+#expand { margin-right: -8px; color: var(--ink-muted); }
+#expand svg { height: 21px; width: 21px; }
+#expand:hover, #play:hover { color: var(--ink); }
 .close, .pauseIcon, .expanded .open, #play[aria-pressed="true"] .playIcon { display: none; }
 .expanded .close, #play[aria-pressed="true"] .pauseIcon { display: block; }
 .expanded.resting header:not(:has(:focus-visible)),
 .expanded.resting footer:not(:has(:focus-visible)) { opacity: 0; }
 .expanded.resting #stage { cursor: none; }
 
+/* 右上角收起的展签与自定抽屉（默认隐藏，保持展厅画面绝对干净） */
+.composer {
+  position: absolute;
+  top: calc(max(env(safe-area-inset-top), clamp(1rem, 4vh, 3rem)) + 52px);
+  right: var(--gutter);
+  width: min(calc(100vw - var(--gutter) * 2), 27.5rem);
+  padding: .85rem 1rem .85rem;
+  border-radius: 10px;
+  background: var(--room-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  z-index: 4;
+  user-select: text; -webkit-user-select: text;
+}
+.composer[hidden] { display: none; }
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: .35rem;
+}
+.drawer-section-title {
+  font-size: .78rem; color: var(--ink-muted); letter-spacing: .12em;
+}
+.dismiss {
+  min-width: 34px; min-height: 34px; margin: -4px -6px -4px 0;
+  color: var(--ink-muted);
+}
+.dismiss svg { width: 16px; height: 16px; }
+.dismiss:hover { color: var(--ink); }
+
+.works {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: .32rem;
+}
+.works button {
+  min-width: 0; min-height: 36px; padding: 0 .25rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font: 400 .92rem/1 var(--script); letter-spacing: .06em;
+  color: var(--ink-muted); white-space: nowrap;
+}
+.works button:hover {
+  color: var(--ink);
+  background: rgba(231, 227, 218, 0.06);
+}
+.works button[aria-current="true"] {
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-color: rgba(141, 161, 149, 0.36);
+}
+
+.drawer-divider {
+  height: 1px; background: var(--hairline-soft);
+  margin: .75rem 0 .7rem;
+}
+
+.composer-row {
+  display: flex; align-items: center; gap: .5rem;
+}
+.composer-label {
+  font-size: .8rem; color: var(--ink-muted); letter-spacing: .1em; white-space: nowrap;
+}
+#customText {
+  flex: 1; min-width: 0; height: 38px; padding: 0 .7rem;
+  border: 1px solid var(--hairline); border-radius: 6px;
+  background: rgba(16, 18, 20, 0.68);
+  color: var(--ink);
+  font: 400 .96rem/1 var(--script); letter-spacing: .14em;
+}
+#customText::placeholder {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: .82rem; font-weight: 400; letter-spacing: .04em;
+  color: var(--ink-quiet);
+}
+#customText:focus { outline: none; border-color: var(--accent); background: rgba(16, 18, 20, 0.92); }
+
+.apply {
+  min-height: 38px; min-width: 56px; padding: 0 .85rem; border-radius: 6px;
+  background: rgba(141, 161, 149, 0.22);
+  border: 1px solid rgba(141, 161, 149, 0.42);
+  color: var(--ink);
+  font-size: .84rem; font-weight: 400; letter-spacing: .08em; white-space: nowrap;
+}
+.apply:hover { background: rgba(141, 161, 149, 0.32); }
+
+.composer-tools {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .5rem; margin-top: .55rem;
+}
+.glazes {
+  display: flex; align-items: center; gap: .18rem;
+}
+.glazes button {
+  min-width: 30px; min-height: 34px; padding: 0;
+  border-radius: 999px;
+}
+.glazes .swatch {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--sw);
+  border: 1px solid rgba(231, 227, 218, 0.22);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.glazes button:hover .swatch { transform: scale(1.14); }
+.glazes button[aria-checked="true"] .swatch {
+  transform: scale(1.16);
+  border-color: var(--paper);
+  box-shadow: 0 0 0 1.5px var(--sw);
+}
+
+.mode-switch {
+  display: inline-flex; align-items: center; gap: .1rem; flex: none;
+  padding: 2px; border-radius: 6px;
+  background: rgba(16, 18, 20, 0.56);
+  border: 1px solid var(--hairline-soft);
+}
+.mode-switch button {
+  min-width: auto; min-height: 26px; padding: 0 .5rem; border-radius: 4px;
+  font-size: .76rem; font-weight: 400; letter-spacing: .04em;
+  color: var(--ink-muted); white-space: nowrap;
+}
+.mode-switch button[aria-checked="true"] {
+  background: rgba(231, 227, 218, 0.12);
+  color: var(--ink);
+}
+
+.composer-foot {
+  margin-top: .55rem; padding-top: .5rem;
+  border-top: 1px solid var(--hairline-soft);
+}
+.samples {
+  display: flex; align-items: center; gap: .2rem; flex-wrap: wrap;
+  font-size: .78rem; color: var(--ink-muted);
+}
+.samples span { margin-right: .2rem; color: var(--ink-quiet); }
+.samples button {
+  min-width: auto; min-height: 28px; padding: 0 .42rem; border-radius: 5px;
+  font: 400 .84rem/1 var(--script); letter-spacing: .04em; color: var(--ink-muted);
+}
+.samples button:hover { background: var(--accent-soft); color: var(--ink); }
+
+.composer-msg {
+  font-size: .78rem; color: var(--accent); margin-top: .4rem;
+}
+.composer-msg:empty { display: none; }
+.composer-msg.error { color: #d58478; }
+
 footer {
-  bottom: max(env(safe-area-inset-bottom), clamp(1.1rem, 4.4vh, 3.6rem));
+  bottom: max(env(safe-area-inset-bottom), clamp(1.1rem, 4.2vh, 3.2rem));
   align-items: flex-end;
   z-index: 2;
 }
 .hint, #play {
-  display: flex; align-items: center; gap: .78rem; letter-spacing: .12em;
-  font-size: .875rem; font-weight: 400; white-space: nowrap;
-  color: var(--ink);
+  display: flex; align-items: center; gap: .68rem; letter-spacing: .12em;
+  font-size: .84rem; font-weight: 400; white-space: nowrap;
+  color: var(--ink-muted);
 }
 .disc {
   border-radius: 50%; border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.42);
-  width: 2.65rem; height: 2.65rem;
+  background: rgba(28, 31, 34, 0.56);
+  width: 2.5rem; height: 2.5rem;
   display: grid; place-items: center;
-  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+  transition: background-color .2s ease, border-color .2s ease;
 }
-.disc svg { width: 1.18rem; }
-#play:hover .disc { background: var(--accent-soft); border-color: var(--accent); }
-#play[aria-pressed="true"] .disc { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.hint { color: var(--ink-muted); gap: .48rem; min-height: 44px; }
-.hint svg { width: 1.32rem; height: 1.32rem; }
+.disc svg { width: 1.08rem; }
+#play:hover .disc { background: var(--accent-soft); border-color: rgba(141, 161, 149, 0.42); color: var(--ink); }
+#play[aria-pressed="true"] .disc { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.hint { color: var(--ink-quiet); gap: .45rem; min-height: 44px; font-size: .8rem; }
+.hint svg { width: 1.18rem; height: 1.18rem; opacity: .78; }
 
-/* 统一多字刻度盘：上方角度读数 + 中部刻度轨 + 下方精确对齐的字形锚点按钮 */
+/* 克制底栏刻度盘：细刻度线 + 轻盈字形锚点 + 键盘无干扰聚焦提示 */
 .dial {
   position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
-  width: min(44vw, 33rem);
-  padding-inline: 1.35rem;
+  width: min(40vw, 29rem);
+  padding-inline: 1.25rem;
   display: flex; flex-direction: column;
 }
-.gauge { position: relative; width: 100%; height: 34px; --pos: 0%; }
+.gauge { position: relative; width: 100%; height: 32px; --pos: 0%; }
 .ticks { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; }
-.ticks i { height: 6px; width: 1px; background: var(--tick); transition: background-color .2s ease, height .2s ease; }
-.ticks i.major { height: 12px; background: var(--tick-major); }
-.ticks i.anchor { height: 15px; width: 1.5px; background: var(--accent); opacity: .6; }
+.ticks i { height: 5px; width: 1px; background: var(--tick); transition: background-color .2s ease, height .2s ease; }
+.ticks i.major { height: 10px; background: var(--tick-major); }
+.ticks i.anchor { height: 14px; width: 1.5px; background: var(--accent); opacity: .72; }
 .needle, output { position: absolute; left: var(--pos); transform: translateX(-50%); }
 .needle {
-  height: 22px; width: 2px; top: calc(50% - 11px);
-  background: var(--accent); border-radius: 1px;
-  box-shadow: 0 0 8px var(--accent-soft);
+  height: 20px; width: 2px; top: calc(50% - 10px);
+  background: var(--ink); border-radius: 1px;
   transition: opacity .2s ease;
 }
-.gauge.free .needle { opacity: .28; }
+.gauge.free .needle { opacity: .26; }
 output {
-  top: -1.42rem;
-  font: 500 .83rem/1.2 "PingFang SC", Georgia, sans-serif;
+  top: -1.32rem;
+  font: 400 .8rem/1.2 "PingFang SC", Georgia, sans-serif;
   font-variant-numeric: tabular-nums;
-  color: var(--accent); letter-spacing: .03em;
+  color: var(--ink-muted); letter-spacing: .04em;
   white-space: nowrap;
 }
 .gauge.free output { left: 50%; }
@@ -284,81 +309,59 @@ output {
   margin: 0; opacity: 0; position: absolute; inset: -4px 0; width: 100%; height: calc(100% + 8px);
   cursor: ew-resize; touch-action: none; appearance: none; -webkit-appearance: none;
 }
+.gauge input:focus { outline: none; }
 .gauge input::-webkit-slider-thumb { appearance: none; width: 2px; }
 .gauge input::-moz-range-thumb { width: 2px; border: none; }
-.gauge:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* 仅键盘 Tab 聚焦时在刻度底端呈现克制细线，避免鼠标拖拽或切角时框出突兀方框 */
+.gauge:has(input:focus-visible)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1.5px;
+  background: var(--accent); opacity: .65; pointer-events: none;
+}
 
-.stops { position: relative; width: 100%; height: 44px; margin-top: -2px; }
+.stops { position: relative; width: 100%; height: 42px; margin-top: -2px; }
 .stops button {
   position: absolute; top: 0; left: var(--at); transform: translateX(-50%);
   min-width: 44px; min-height: 44px;
-  font: 500 1.24rem/1 var(--script);
-  color: var(--ink-muted);
+  font: 400 1.16rem/1 var(--script);
+  color: var(--ink-quiet);
 }
-.stops.dense button { min-width: 36px; font-size: 1.08rem; }
-.stops button:hover, .stops button[aria-pressed="true"] { color: var(--accent); }
-.stops button[aria-pressed="true"] { font-weight: 600; }
+.stops.dense button { min-width: 36px; font-size: 1.02rem; }
+.stops button:hover { color: var(--ink-muted); }
+.stops button[aria-pressed="true"] { color: var(--ink); font-weight: 500; }
 
-@media (max-width: 1020px) {
-  header { grid-template-columns: auto 1fr auto; }
+@media (max-width: 980px) {
   .title span { display: none; }
+  .dial { width: 46vw; }
 }
 
 @media (max-width: 750px) {
-  .hint, #play { font-size: .84rem; gap: .48rem; }
+  .hint, #play { font-size: .8rem; gap: .45rem; }
   .dial { width: 52vw; }
-  .composer-row { flex-wrap: wrap; }
-  .composer-label { display: none; }
-  #customText { flex: 1 1 10rem; }
-}
-
-@media (max-width: 720px) {
-  header {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
-    row-gap: .25rem;
-  }
-  .title { grid-column: 1; grid-row: 1; }
-  #expand { grid-column: 2; grid-row: 1; }
-  .works {
-    grid-column: 1 / -1; grid-row: 2;
-    justify-self: stretch; justify-content: space-between;
-    gap: 0;
-    border-top: 1px solid var(--hairline);
-    padding-top: .1rem;
-  }
-  .works button { padding: 0 .25rem; font-size: .92rem; min-width: 38px; }
-  .works button::after { left: .25rem; right: .25rem; }
-  .works .custom-btn { margin-left: 0; padding-left: .45rem; font-size: .84rem; }
-  .composer {
-    top: calc(max(2.4vh, env(safe-area-inset-top)) + 98px);
-  }
 }
 
 @media (max-width: 620px) and (orientation: portrait) {
-  footer { bottom: max(2.8vh, env(safe-area-inset-bottom)); }
-  .dial { bottom: calc(46px + 1.8vh); width: 100%; }
+  footer { bottom: max(2.6vh, env(safe-area-inset-bottom)); }
+  .dial { bottom: calc(46px + 1.6vh); width: 100%; }
   .title { gap: .36rem; }
-  .seal { width: .96rem; }
-  .disc { width: 2.35rem; height: 2.35rem; }
-  header { top: max(2.4vh, env(safe-area-inset-top)); }
-  .composer-foot { flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .seal { width: .92rem; }
+  .disc { width: 2.3rem; height: 2.3rem; }
+  header { top: max(2.2vh, env(safe-area-inset-top)); }
+  .menu-btn { padding: 0 .64rem; font-size: .8rem; }
+  .composer { right: var(--gutter); left: var(--gutter); width: auto; }
 }
 
 @media (max-height: 540px) {
   header { top: max(1.4vh, env(safe-area-inset-top)); }
-  h1 { font-size: 1.5rem; }
-  .works button { min-height: 36px; font-size: .88rem; }
-  .composer { top: calc(max(1.4vh, env(safe-area-inset-top)) + 44px); padding: .5rem .75rem; }
+  h1 { font-size: 1.45rem; }
   footer { bottom: max(.7vh, env(safe-area-inset-bottom)); }
   .hint { visibility: hidden; }
   .action, .title span { display: none; }
-  .disc { width: 2.15rem; height: 2.15rem; }
-  .dial { width: min(62vw, 24rem); bottom: -6px; }
+  .disc { width: 2.1rem; height: 2.1rem; }
+  .dial { width: min(60vw, 22rem); bottom: -6px; }
   .gauge { height: 26px; }
   .stops { height: 34px; }
-  .stops button { min-height: 34px; font-size: 1.05rem; }
-  output { top: -1.15rem; font-size: .78rem; }
+  .stops button { min-height: 34px; font-size: 1.02rem; }
+  output { top: -1.1rem; font-size: .76rem; }
   .needle { height: 16px; top: calc(50% - 8px); }
 }
 
@@ -471,58 +474,58 @@ const GLYPHS = {
 const GLAZE_PRESETS = [
   {
     id: 'celadon',
-    name: '天青',
-    accent: '#166257',
-    accentSoft: 'rgba(22, 98, 87, 0.11)',
-    shadow: '#25413e',
-    glazeA: [0.39, 0.65, 0.61],
-    glazeB: [0.83, 0.93, 0.91],
-    wallTint: [0.95, 0.985, 0.975],
-    hsl: [168, 36]
+    name: '青灰',
+    accent: '#8da195',
+    accentSoft: 'rgba(141, 161, 149, 0.16)',
+    shadow: '#1d1f1e',
+    glazeA: [0.38, 0.45, 0.41],
+    glazeB: [0.66, 0.72, 0.68],
+    wallTint: [0.945, 0.925, 0.886],
+    hsl: [148, 12]
   },
   {
     id: 'bamboo',
-    name: '竹露',
-    accent: '#1b6143',
-    accentSoft: 'rgba(27, 97, 67, 0.11)',
-    shadow: '#244032',
-    glazeA: [0.38, 0.64, 0.50],
-    glazeB: [0.84, 0.94, 0.87],
-    wallTint: [0.955, 0.985, 0.965],
-    hsl: [150, 34]
+    name: '苍苔',
+    accent: '#859c8a',
+    accentSoft: 'rgba(133, 156, 138, 0.16)',
+    shadow: '#1e201d',
+    glazeA: [0.36, 0.43, 0.38],
+    glazeB: [0.64, 0.70, 0.65],
+    wallTint: [0.942, 0.924, 0.885],
+    hsl: [134, 12]
   },
   {
     id: 'sky',
-    name: '晴岚',
-    accent: '#1b5778',
-    accentSoft: 'rgba(27, 87, 120, 0.11)',
-    shadow: '#223b4d',
-    glazeA: [0.39, 0.61, 0.75],
-    glazeB: [0.85, 0.93, 0.97],
-    wallTint: [0.95, 0.98, 0.995],
-    hsl: [200, 38]
+    name: '雾岚',
+    accent: '#889aa8',
+    accentSoft: 'rgba(136, 154, 168, 0.16)',
+    shadow: '#1c1f21',
+    glazeA: [0.38, 0.43, 0.47],
+    glazeB: [0.66, 0.71, 0.74],
+    wallTint: [0.942, 0.924, 0.89],
+    hsl: [204, 13]
   },
   {
     id: 'blossom',
-    name: '浅棠',
-    accent: '#924037',
-    accentSoft: 'rgba(146, 64, 55, 0.11)',
-    shadow: '#422d2c',
-    glazeA: [0.71, 0.48, 0.45],
-    glazeB: [0.95, 0.88, 0.86],
-    wallTint: [0.985, 0.975, 0.97],
-    hsl: [8, 34]
+    name: '素陶',
+    accent: '#a99b8e',
+    accentSoft: 'rgba(169, 155, 142, 0.16)',
+    shadow: '#211f1d',
+    glazeA: [0.49, 0.45, 0.42],
+    glazeB: [0.74, 0.71, 0.67],
+    wallTint: [0.948, 0.926, 0.886],
+    hsl: [26, 11]
   },
   {
     id: 'aqua',
-    name: '晨玉',
-    accent: '#155c68',
-    accentSoft: 'rgba(21, 92, 104, 0.11)',
-    shadow: '#1f3e46',
-    glazeA: [0.35, 0.64, 0.70],
-    glazeB: [0.83, 0.94, 0.96],
-    wallTint: [0.945, 0.985, 0.99],
-    hsl: [188, 38]
+    name: '月白',
+    accent: '#97a59d',
+    accentSoft: 'rgba(151, 165, 157, 0.16)',
+    shadow: '#1d201e',
+    glazeA: [0.44, 0.48, 0.46],
+    glazeB: [0.72, 0.76, 0.73],
+    wallTint: [0.945, 0.926, 0.888],
+    hsl: [152, 9]
   }
 ]
 
@@ -706,6 +709,274 @@ function buildDual([a, b], { seed, minW = 5, spanW = 14, minH = 4, spanH = 18 })
   return pieces
 }
 
+// 统计体素网格中的 6-邻接（共面）连通分量数与体积，用于三维整体性定量对比。
+function analyzeConnectivity(blocks) {
+  const N = size * size * size, N2 = size * size
+  const occ = new Uint8Array(N)
+  let voxels = 0, overlap = 0
+  for (const b of blocks) {
+    for (let y = b.y; y < b.y + b.h; y++)
+      for (let x = b.x; x < b.x + b.w; x++) {
+        const base = (y * size + x) * size
+        for (let z = b.z; z < b.z + b.d; z++) {
+          if (occ[base + z]) overlap++
+          else { occ[base + z] = 1; voxels++ }
+        }
+      }
+  }
+  const vis = new Uint8Array(N)
+  const q = new Int32Array(voxels)
+  const componentSizes = []
+  for (let i = 0; i < N; i++) {
+    if (!occ[i] || vis[i]) continue
+    let head = 0, tail = 0
+    vis[i] = 1
+    q[tail++] = i
+    while (head < tail) {
+      const cur = q[head++]
+      const z = cur % size
+      const xy = (cur - z) / size
+      const x = xy % size
+      const y = (xy - x) / size
+      if (x > 0 && occ[cur - size] && !vis[cur - size]) { vis[cur - size] = 1; q[tail++] = cur - size }
+      if (x + 1 < size && occ[cur + size] && !vis[cur + size]) { vis[cur + size] = 1; q[tail++] = cur + size }
+      if (y > 0 && occ[cur - N2] && !vis[cur - N2]) { vis[cur - N2] = 1; q[tail++] = cur - N2 }
+      if (y + 1 < size && occ[cur + N2] && !vis[cur + N2]) { vis[cur + N2] = 1; q[tail++] = cur + N2 }
+      if (z > 0 && occ[cur - 1] && !vis[cur - 1]) { vis[cur - 1] = 1; q[tail++] = cur - 1 }
+      if (z + 1 < size && occ[cur + 1] && !vis[cur + 1]) { vis[cur + 1] = 1; q[tail++] = cur + 1 }
+    }
+    componentSizes.push(tail)
+  }
+  componentSizes.sort((u, v) => v - u)
+  return { blocks: blocks.length, voxels, overlap, components: componentSizes.length, componentSizes }
+}
+
+// 影子严格逐像素不变（diffA === 0 && diffB === 0）前提下的双面整体性雕刻：
+// 1) 逐层排块优先与上层已有块体共面接触，减少悬空碎块且不增加多余体积；
+// 2) 仅在两目标投影均允许的公共格网 A[y][x] && B[y][z] 内，通过 0-1 BFS 寻找最短细桥连接剩余孤立部分；
+// 3) 若视觉外壳本身允许，可将碎片收敛为单一整体且保持轻盈镂空轮廓。
+function buildDualConnected([a, b], { seed, minW = 5, spanW = 14, minH = 4, spanH = 18 }) {
+  const random = randomSequence(seed)
+  const N = size * size * size, N2 = size * size
+  const occ = new Uint8Array(N)
+  const pieces = []
+
+  const getRuns = row => {
+    const runs = []
+    for (let i = 0; i < row.length; ++i) {
+      if (!row[i]) continue
+      const start = i
+      while (row[i]) ++i
+      runs.push([start, i - start])
+    }
+    return runs
+  }
+
+  function pickTouching(row, otherStart, otherLen, y, isFront) {
+    const runs = getRuns(row)
+    const limit = Math.floor(minW + random() * spanW)
+    let best = null, bestScore = -1
+    for (const [rs, rl] of runs) {
+      const len = rl > limit + 2 ? limit : rl
+      const starts = rl > limit + 2 ? [rs, rs + rl - len, rs + Math.floor((rl - len) / 2)] : [rs]
+      for (const s0 of starts) {
+        let touch = 0
+        if (y > 0) {
+          const prevBase = (y - 1) * N2
+          if (isFront) {
+            for (let x = s0; x < s0 + len; x++)
+              for (let z = otherStart; z < otherStart + otherLen; z++)
+                if (occ[prevBase + x * size + z]) touch++
+          } else {
+            for (let x = otherStart; x < otherStart + otherLen; x++)
+              for (let z = s0; z < s0 + len; z++)
+                if (occ[prevBase + x * size + z]) touch++
+          }
+        }
+        const score = touch * 10 + random()
+        if (score > bestScore) { bestScore = score; best = [s0, len] }
+      }
+    }
+    return best
+  }
+
+  for (let y = 0; y < size; ++y) {
+    const front = a[y].slice(), side = b[y].slice()
+    if (front.includes(1) !== side.includes(1)) throw Error('字形在第 ' + y + ' 行不相容')
+    for (const block of pieces) if (block.y + block.h > y) {
+      front.fill(0, block.x, block.x + block.w)
+      side.fill(0, block.z, block.z + block.d)
+    }
+    while (front.includes(1) || side.includes(1)) {
+      const needF = front.includes(1), needS = side.includes(1)
+      let x, w, z, d
+      if (needF && !needS) {
+        const [rx, rw] = segment(front, random, minW, spanW)
+        x = rx; w = rw
+        ;[z, d] = pickTouching(b[y], x, w, y, false)
+      } else if (!needF && needS) {
+        const [rz, rd] = segment(side, random, minW, spanW)
+        z = rz; d = rd
+        ;[x, w] = pickTouching(a[y], z, d, y, true)
+      } else {
+        const [rx, rw] = segment(front, random, minW, spanW)
+        x = rx; w = rw
+        ;[z, d] = pickTouching(side, x, w, y, false)
+      }
+      const stop = Math.min(size - y, Math.floor(minH + random() * spanH))
+      let h = 1
+      while (h < stop && !a[y + h].subarray(x, x + w).includes(0) &&
+              !b[y + h].subarray(z, z + d).includes(0)) ++h
+      pieces.push({ x, y, z, w, h, d, tone: random() })
+      for (let yy = y; yy < y + h; yy++)
+        for (let xx = x; xx < x + w; xx++) {
+          const base = (yy * size + xx) * size
+          occ.fill(1, base + z, base + z + d)
+        }
+      front.fill(0, x, x + w)
+      side.fill(0, z, z + d)
+    }
+  }
+
+  // 一次性标记全部 6-连通分量并记录各分量体素，随后用单次多桶 0-1 BFS 在允许格网 A∩B 内做最小体积桥接
+  const label = new Int32Array(N)
+  const compVoxels = [null]
+  const bfsQ = new Int32Array(N)
+  let mainId = 1, maxCompSize = 0
+  for (let i = 0; i < N; i++) {
+    if (!occ[i] || label[i]) continue
+    const cid = compVoxels.length
+    let head = 0, tail = 0
+    label[i] = cid
+    bfsQ[tail++] = i
+    while (head < tail) {
+      const cur = bfsQ[head++]
+      const z = cur % size
+      const xy = (cur - z) / size
+      const x = xy % size
+      const y = (xy - x) / size
+      if (x > 0 && occ[cur - size] && !label[cur - size]) { label[cur - size] = cid; bfsQ[tail++] = cur - size }
+      if (x + 1 < size && occ[cur + size] && !label[cur + size]) { label[cur + size] = cid; bfsQ[tail++] = cur + size }
+      if (y > 0 && occ[cur - N2] && !label[cur - N2]) { label[cur - N2] = cid; bfsQ[tail++] = cur - N2 }
+      if (y + 1 < size && occ[cur + N2] && !label[cur + N2]) { label[cur + N2] = cid; bfsQ[tail++] = cur + N2 }
+      if (z > 0 && occ[cur - 1] && !label[cur - 1]) { label[cur - 1] = cid; bfsQ[tail++] = cur - 1 }
+      if (z + 1 < size && occ[cur + 1] && !label[cur + 1]) { label[cur + 1] = cid; bfsQ[tail++] = cur + 1 }
+    }
+    const list = bfsQ.slice(0, tail)
+    compVoxels.push(list)
+    if (tail > maxCompSize) { maxCompSize = tail; mainId = cid }
+  }
+
+  const totalComps = compVoxels.length - 1
+  if (totalComps > 1) {
+    const allowed = new Uint8Array(N)
+    for (let y = 0; y < size; y++)
+      for (let x = 0; x < size; x++) if (a[y][x]) {
+        const base = (y * size + x) * size
+        for (let z = 0; z < size; z++) if (b[y][z]) allowed[base + z] = 1
+      }
+
+    const merged = new Uint8Array(totalComps + 1)
+    merged[mainId] = 1
+    let remaining = totalComps - 1
+
+    const bridgeOcc = new Uint8Array(N)
+    const dist = new Int16Array(N).fill(32767)
+    const parent = new Int32Array(N).fill(-1)
+    const buckets = [[]]
+    let minD = 0
+
+    const pushZero = idx => {
+      if (dist[idx] === 0) return
+      dist[idx] = 0
+      parent[idx] = -1
+      buckets[0].push(idx)
+      minD = 0
+    }
+    for (const v of compVoxels[mainId]) pushZero(v)
+
+    while (remaining > 0) {
+      while (minD < buckets.length && (!buckets[minD] || buckets[minD].length === 0)) minD++
+      if (minD >= buckets.length) break
+      const cur = buckets[minD].pop()
+      if (minD > dist[cur]) continue
+
+      const cid = label[cur]
+      if (cid > 0 && !merged[cid]) {
+        merged[cid] = 1
+        remaining--
+        // 先完整回溯最短桥路径，再写入桥体素与 2×2/3×2 陶瓷立肋（严格限于允许格网 A∩B 内），避免细丝感
+        const path = []
+        for (let p = parent[cur]; p >= 0 && dist[p] > 0; p = parent[p]) path.push(p)
+        for (const p of path) {
+          if (!occ[p]) { occ[p] = 1; bridgeOcc[p] = 1 }
+          pushZero(p)
+          const pz = p % size, pxy = (p - pz) / size, px = pxy % size, py = (pxy - px) / size
+          for (const [dx, dy, dz] of [[1, 0, 0], [0, 0, 1], [1, 0, 1], [-1, 0, 0], [0, 0, -1], [0, 1, 0]]) {
+            const nx = px + dx, ny = py + dy, nz = pz + dz
+            if (nx < 0 || nx >= size || ny < 0 || ny >= size || nz < 0 || nz >= size) continue
+            const q = (ny * size + nx) * size + nz
+            if (allowed[q] && !occ[q]) {
+              occ[q] = 1
+              bridgeOcc[q] = 1
+              pushZero(q)
+            }
+          }
+        }
+        for (const v of compVoxels[cid]) pushZero(v)
+        continue
+      }
+
+      const dCur = minD
+      const z = cur % size
+      const xy = (cur - z) / size
+      const x = xy % size
+      const y = (xy - x) / size
+      const nd = dCur + 1
+      const step = (n) => {
+        if (!allowed[n] || nd >= dist[n]) return
+        dist[n] = nd
+        parent[n] = cur
+        if (!buckets[nd]) buckets[nd] = []
+        buckets[nd].push(n)
+      }
+      if (x > 0) step(cur - size)
+      if (x + 1 < size) step(cur + size)
+      if (y > 0) step(cur - N2)
+      if (y + 1 < size) step(cur + N2)
+      if (z > 0) step(cur - 1)
+      if (z + 1 < size) step(cur + 1)
+    }
+
+    const canBridgeBox = (x, y, z, w, h, d) => {
+      if (x + w > size || y + h > size || z + d > size) return false
+      for (let yy = y; yy < y + h; yy++)
+        for (let xx = x; xx < x + w; xx++) {
+          const base = (yy * size + xx) * size
+          for (let zz = z; zz < z + d; zz++) if (!bridgeOcc[base + zz]) return false
+        }
+      return true
+    }
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const base = (y * size + x) * size
+      for (let z = 0; z < size; z++) {
+        if (!bridgeOcc[base + z]) continue
+        let w = 1, h = 1, d = 1
+        while (w < 12 && canBridgeBox(x, y, z, w + 1, h, d)) w++
+        while (d < 12 && canBridgeBox(x, y, z, w, h, d + 1)) d++
+        while (h < 12 && canBridgeBox(x, y, z, w, h + 1, d)) h++
+        for (let yy = y; yy < y + h; yy++)
+          for (let xx = x; xx < x + w; xx++) {
+            const b2 = (yy * size + xx) * size
+            bridgeOcc.fill(0, b2 + z, b2 + z + d)
+          }
+        pieces.push({ x, y, z, w, h, d, tone: 0.36 + random() * 0.32 })
+      }
+    }
+  }
+  return pieces
+}
+
 // 精确双面俯仰纯刚体雕刻：正面投影 (x, y) = A，前俯 90° 投影 (z, x) = B（共享 x 轴，解决“云雨”“一丨”）
 function buildDualPitch([A, B], opts) {
   const AT = Array.from({ length: size }, (_, x) => {
@@ -867,15 +1138,18 @@ function distanceField(bin, T, maxR) {
   return dist
 }
 
-// 在球形体素域内计算严格零溢影外壳 + 极窄贴边补全，并贪心合并为轻盈互不重叠的 3D 长方体群。
+// 在体素域内计算严格零溢影核心 + 极窄贴边补全，并按实际包络自适应放大到接近 1:1 投影尺度（互不重叠）。
 function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {}) {
-  const T = 62, G = 80
+  const T = 72, G = 88
   const tHalf = (T - 1) / 2, gHalf = (G - 1) / 2
   const n = grids.length
   const bins = grids.map(g => downsample(g, T))
-  const scanHalo = maxHalo + 0.65
+  const resScale = T / 62
+  const haloLimit = maxHalo * resScale
+  const scanHalo = (maxHalo + 0.65) * resScale
   const dists = bins.map(b => distanceField(b, T, Math.ceil(scanHalo)))
 
+  // occ: 1 = 零溢影核心体素, 2 = 紧贴边缘补全体素（独立小块合并，避免膨胀糊住细笔画缝隙）
   const occ = new Uint8Array(G * G * G)
   const haloList = []
   const covered = bins.map(() => new Uint8Array(T * T))
@@ -929,7 +1203,7 @@ function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {}) {
   haloList.sort((a, b) => (a.maxD - b.maxD) || (a.sumD - b.sumD))
   for (const h of haloList) {
     const cx = h.x - gHalf, cy = h.y - gHalf, cz = h.z - gHalf
-    const strictPhase = h.maxD <= maxHalo
+    const strictPhase = h.maxD <= haloLimit
     let useful = false
     for (let k = 0; k < n; k++) {
       if (!strictPhase && fgHit[k] / fgTotal[k] >= 0.86) continue
@@ -939,7 +1213,7 @@ function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {}) {
       if (bins[k][v * T + u] && !covered[k][v * T + u]) { useful = true; break }
     }
     if (useful) {
-      occ[h.idx] = 1
+      occ[h.idx] = 2
       markVoxel(cx, cy, cz)
     }
   }
@@ -947,36 +1221,35 @@ function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {}) {
   const random = randomSequence(seed)
   const used = new Uint8Array(G * G * G)
   const rem = covered.map(c => c.slice())
-  const pieces = []
-  const sc = size / G
+  const rawPieces = []
 
-  const canBox = (x, y, z, w, h, d) => {
+  const canBox = (x, y, z, w, h, d, kind) => {
     if (x < 0 || y < 0 || z < 0 || x + w > G || y + h > G || z + d > G) return false
     for (let k = z; k < z + d; k++) for (let j = y; j < y + h; j++) {
       const base = (k * G + j) * G
-      for (let i = x; i < x + w; i++) if (!occ[base + i] || used[base + i]) return false
+      for (let i = x; i < x + w; i++) if (occ[base + i] !== kind || used[base + i]) return false
     }
     return true
   }
 
-  function grow(sx, sy, sz) {
+  function grow(sx, sy, sz, kind) {
     let x = sx, y = sy, z = sz, w = 1, h = 1, d = 1
-    const maxW = 2 + Math.floor(random() * 4)
-    const maxH = 2 + Math.floor(random() * 5)
-    const maxD = 2 + Math.floor(random() * 4)
+    const maxW = kind === 1 ? 2 + Math.floor(random() * 4) : 2
+    const maxH = kind === 1 ? 2 + Math.floor(random() * 5) : 2
+    const maxD = kind === 1 ? 2 + Math.floor(random() * 4) : 2
     let grew = true
     while (grew) {
       grew = false
       for (const ax of [0, 1, 2]) {
         if (ax === 0 && w < maxW) {
-          if (canBox(x, y, z, w + 1, h, d)) { w++; grew = true }
-          else if (canBox(x - 1, y, z, w + 1, h, d)) { x--; w++; grew = true }
+          if (canBox(x, y, z, w + 1, h, d, kind)) { w++; grew = true }
+          else if (canBox(x - 1, y, z, w + 1, h, d, kind)) { x--; w++; grew = true }
         } else if (ax === 1 && h < maxH) {
-          if (canBox(x, y, z, w, h + 1, d)) { h++; grew = true }
-          else if (canBox(x, y - 1, z, w, h + 1, d)) { y--; h++; grew = true }
+          if (canBox(x, y, z, w, h + 1, d, kind)) { h++; grew = true }
+          else if (canBox(x, y - 1, z, w, h + 1, d, kind)) { y--; h++; grew = true }
         } else if (ax === 2 && d < maxD) {
-          if (canBox(x, y, z, w, h, d + 1)) { d++; grew = true }
-          else if (canBox(x, y, z - 1, w, h, d + 1)) { z--; d++; grew = true }
+          if (canBox(x, y, z, w, h, d + 1, kind)) { d++; grew = true }
+          else if (canBox(x, y, z - 1, w, h, d + 1, kind)) { z--; d++; grew = true }
         }
       }
     }
@@ -996,32 +1269,58 @@ function buildRigidSO3(grids, mats, { seed = 2026, maxHalo = 1.45 } = {}) {
         }
       }
     }
-    pieces.push({ x: x * sc, y: y * sc, z: z * sc, w: w * sc, h: h * sc, d: d * sc, tone: random() })
+    rawPieces.push({ x, y, z, w, h, d, tone: random() })
   }
 
-  const occV = []
-  for (let z = 0; z < G; z++) for (let y = 0; y < G; y++) {
-    const base = (z * G + y) * G
-    for (let x = 0; x < G; x++) if (occ[base + x]) occV.push([x, y, z])
-  }
-  for (let i = occV.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    const tmp = occV[i]; occV[i] = occV[j]; occV[j] = tmp
-  }
-  for (const [x, y, z] of occV) {
-    if (used[(z * G + y) * G + x]) continue
-    const cx = x - gHalf, cy = y - gHalf, cz = z - gHalf
-    let needed = false
-    for (let m = 0; m < n; m++) {
-      const mk = M[m]
-      const u = Math.round(mk.m0 * cx + mk.m1 * cy + mk.m2 * cz + tHalf)
-      const v = Math.round(mk.m3 * cx + mk.m4 * cy + mk.m5 * cz + tHalf)
-      if (rem[m][v * T + u]) { needed = true; break }
+  for (const kind of [1, 2]) {
+    const occV = []
+    for (let z = 0; z < G; z++) for (let y = 0; y < G; y++) {
+      const base = (z * G + y) * G
+      for (let x = 0; x < G; x++) if (occ[base + x] === kind) occV.push([x, y, z])
     }
-    if (needed) grow(x, y, z)
+    for (let i = occV.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1))
+      const tmp = occV[i]; occV[i] = occV[j]; occV[j] = tmp
+    }
+    for (const [x, y, z] of occV) {
+      if (used[(z * G + y) * G + x]) continue
+      const cx = x - gHalf, cy = y - gHalf, cz = z - gHalf
+      let needed = false
+      for (let m = 0; m < n; m++) {
+        const mk = M[m]
+        const u = Math.round(mk.m0 * cx + mk.m1 * cy + mk.m2 * cz + tHalf)
+        const v = Math.round(mk.m3 * cx + mk.m4 * cy + mk.m5 * cz + tHalf)
+        if (rem[m][v * T + u]) { needed = true; break }
+      }
+      if (needed) grow(x, y, z, kind)
+    }
   }
 
-  // 计算每面笔画覆盖率供展示或校验
+  // 根据实际占用包络自适应放大至接近 1:1 目标尺寸（同时严格留在 [0, size]³ 网格内，避免旧版缩水 22%）
+  let maxHalf = G * 0.5
+  if (rawPieces.length) {
+    maxHalf = 1
+    for (const p of rawPieces) {
+      maxHalf = Math.max(
+        maxHalf,
+        Math.abs(p.x - G * 0.5), Math.abs(p.x + p.w - G * 0.5),
+        Math.abs(p.y - G * 0.5), Math.abs(p.y + p.h - G * 0.5),
+        Math.abs(p.z - G * 0.5), Math.abs(p.z + p.d - G * 0.5)
+      )
+    }
+  }
+  const sc = Math.min(size / T, (size - 2) / (2 * maxHalf))
+  const off = size * 0.5 - G * 0.5 * sc
+  const pieces = rawPieces.map(p => ({
+    x: p.x * sc + off,
+    y: p.y * sc + off,
+    z: p.z * sc + off,
+    w: p.w * sc,
+    h: p.h * sc,
+    d: p.d * sc,
+    tone: p.tone
+  }))
+
   const recalls = bins.map((bin, k) => {
     let hit = 0, tot = 0
     for (let i = 0; i < bin.length; i++) if (bin[i]) { tot++; if (covered[k][i]) hit++ }
@@ -1362,7 +1661,7 @@ function buildTriOptimized(grids, { seed = 2026, maxBleed = 2.6 } = {}) {
 
   const perms = [[0, 1, 2], [0, 2, 1], [1, 2, 0]]
   const coarseAngles = [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5]
-  const scaleVals = [0.64, 0.72, 0.80, 0.88, 0.94, 1.0]
+  const scaleVals = [0.64, 0.70, 0.76, 0.82, 0.88, 0.94, 1.0]
   const shiftVals = [-1, -0.5, 0, 0.5, 1]
   const cardinalBonus = (a0, a1, a2) => (a0 % 90 === 0 && a1 % 90 === 0 && a2 % 90 === 0) ? 0.006 : 0
 
@@ -1378,7 +1677,7 @@ function buildTriOptimized(grids, { seed = 2026, maxBleed = 2.6 } = {}) {
     const top = []
     let bestCard = { sc: -1, ang: [0, 0, 0] }
 
-    // 1. 32 位位掩码毫秒级全空间粗筛（同时保留最优 90° 正交姿态与前 3 组连续姿态）
+    // 1. 32 位位掩码毫秒级全空间粗筛（同时保留最优 90° 正交姿态与前 4 组连续姿态）
     for (let i = 0; i < 16; i++) {
       const m0 = p0[i].bits, c0 = p0[i].a % 90 === 0
       for (let j = 0; j < 16; j++) {
@@ -1387,10 +1686,10 @@ function buildTriOptimized(grids, { seed = 2026, maxBleed = 2.6 } = {}) {
           const isCard = c01 && (p2[k].a % 90 === 0)
           const sc = evalOrthoBits(m0, m1, p2[k].bits) + (isCard ? 0.006 : 0)
           if (isCard && sc > bestCard.sc) bestCard = { sc, ang: [p0[i].a, p1[j].a, p2[k].a] }
-          if (top.length < 3 || sc > top[top.length - 1].sc) {
+          if (top.length < 4 || sc > top[top.length - 1].sc) {
             top.push({ sc, ang: [p0[i].a, p1[j].a, p2[k].a] })
             top.sort((x, y) => y.sc - x.sc)
-            if (top.length > 3) top.length = 3
+            if (top.length > 4) top.length = 4
           }
         }
       }
@@ -1791,8 +2090,9 @@ const SPECS = [
   {
     id: 'shanshui',
     title: '山水',
-    craft: '天青叠石',
+    craft: '青灰叠石',
     mode: 'dual',
+    connected: true,
     maxDegrees: 90,
     labels: ['山', '水'],
     mats: DUAL_MATS,
@@ -1803,7 +2103,7 @@ const SPECS = [
   {
     id: 'fengyue',
     title: '风月',
-    craft: '竹露竖简',
+    craft: '苍苔竖简',
     mode: 'dual',
     maxDegrees: 90,
     labels: ['风', '月'],
@@ -1815,7 +2115,7 @@ const SPECS = [
   {
     id: 'linyu',
     title: '林雨',
-    craft: '晴岚云层',
+    craft: '雾岚云层',
     mode: 'dual',
     maxDegrees: 90,
     labels: ['林', '雨'],
@@ -1827,7 +2127,7 @@ const SPECS = [
   {
     id: 'chunqiu',
     title: '春秋',
-    craft: '浅棠裁玉',
+    craft: '素陶裁玉',
     mode: 'dual',
     maxDegrees: 90,
     labels: ['春', '秋'],
@@ -1839,7 +2139,7 @@ const SPECS = [
   {
     id: 'riyueming',
     title: '日月明',
-    craft: '晨玉三面',
+    craft: '月白三面',
     mode: 'tri',
     maxDegrees: 180,
     labels: ['日', '月', '明'],
@@ -1857,7 +2157,7 @@ function materialize(spec) {
     const silhouettes = spec.glyphKeys.map(k => raster(GLYPHS[k]))
     const blocks = spec.mode === 'tri'
       ? buildTri(silhouettes, spec.buildOpts)
-      : buildDual(silhouettes, spec.buildOpts)
+      : (spec.connected ? buildDualConnected(silhouettes, spec.buildOpts) : buildDual(silhouettes, spec.buildOpts))
     built = {
       ...spec,
       rigid: true,
@@ -1978,38 +2278,56 @@ function surface(canvas, width, height, scale, x = 0, y = 0) {
   return ctx
 }
 
-// 以实物高度为单位。墙面在世界坐标 z = -distance，正 z 朝向观众。
+// 以实物高度为单位。雕塑居中于世界原点，暖白哑光纸幕位于右侧并以 γ = β/2 微微迎向平行侧光：
+// 在该倾角下平行光投落到纸幕上的横向比例 cos(γ)/cos(β-γ) ≡ 1.000，消除旧版 +30% 横向拉伸畸变。
 function stageLayout(w, h, pixelRatio = 1) {
   const ratio = w / h
   const vertical = Math.max(0, Math.min(1, (1.14 - ratio) / 0.65))
   const compact = w <= 620 && w < h
-  const height = Math.min(h * 0.378, w * (0.262 + 0.118 * vertical))
-  const cx = w * (0.315 - 0.008 * vertical)
-  const cy = h * (0.478 + 0.088 * vertical) - (compact ? Math.max(26, 90 - 0.075 * h) : 0)
-  const wx = w * (0.692 + 0.006 * vertical)
+  const height = Math.min(h * 0.375, w * (0.258 + 0.118 * vertical))
+  const cx = w * (0.295 - 0.012 * vertical)
+  const cy = h * (0.486 + 0.082 * vertical) - (compact ? Math.max(24, 88 - 0.072 * h) : 0)
+  const wx = w * (0.694 + 0.008 * vertical)
   const elevation = 1 - (1 - vertical) ** 2.35
-  const beta = 0.688 - 0.254 * elevation
-  const tilt = 0.10 + 0.36 * elevation
-  const focal = height * 11
+  const beta = 0.62 - 0.22 * elevation
+  const tilt = 0.095 + 0.34 * elevation
+  const focal = height * 11.5
   const co = Math.cos(tilt), si = Math.sin(tilt)
   const distance = (wx - cx) / (Math.tan(beta) - (wx - cx) * co / focal)
+  const tanHalfBeta = Math.tan(beta * 0.5)
+
   function camera(x, y, z) {
     const perspective = focal / (focal + y * si - z * co)
     return [cx + x * perspective, cy + (y * co + z * si) * perspective]
   }
   const unit = height / size
-  const wall = (u, y) => camera(distance * Math.tan(beta) + u * unit / Math.cos(beta), y * unit, -distance)
+  const wall = (u, y) => camera(
+    distance * Math.tan(beta) + u * unit,
+    y * unit,
+    -distance + u * unit * tanHalfBeta
+  )
   const wy = wall(0, 0)[1]
-  const baseY = cy + height * (0.725 + 0.095 * elevation)
-  const horizon = Math.min(baseY - 0.025 * height, h * (0.735 - 0.050 * vertical))
+  const baseY = cy + height * (0.71 + 0.09 * elevation)
+  const horizon = Math.min(baseY - 0.03 * height, h * (0.742 - 0.048 * vertical))
+
+  // 纸幕四角的真实三维透视坐标（略大于 120×120 投影域，留出柔和哑光纸边）
+  const padU = size * (0.74 - 0.07 * vertical)
+  const padV = size * (0.74 - 0.05 * vertical)
+  const screenQuad = [
+    wall(-padU, -padV),
+    wall(padU, -padV),
+    wall(padU, padV),
+    wall(-padU, padV)
+  ]
+
   return {
     w, h, cx, cy, wx, wy, beta, tilt, focal, camera, wall, unit, height, baseY, horizon, vertical,
+    screenQuad,
     scale: Math.min(pixelRatio, 2, 2450 / Math.max(w, h))
   }
 }
 
 const clamp = x => Math.max(0, Math.min(1, x))
-function smooth(x) { x = clamp(x); return x * x * (3 - 2 * x) }
 function stops(g, colors) {
   for (let i = 0; i < colors.length; i++) g.addColorStop(i / (colors.length - 1), colors[i])
   return g
@@ -2025,7 +2343,6 @@ function pool(ctx, x, y, rx, ry, colors, tilt = 0) {
   ctx.restore()
 }
 
-// 细腻的晨光矿物质灰泥噪声，仅在画幅改变或切换作品色调时生成。
 function noiseTable(random) {
   const data = Float32Array.from({ length: 65536 }, () => random() - 0.5)
   return (x, y) => {
@@ -2035,53 +2352,40 @@ function noiseTable(random) {
   }
 }
 
-function daylightWall(ctx, s, tint = [0.95, 0.985, 0.975]) {
+// 克制的深灰展厅墙面与深石板地面：仅保留极柔和的左侧自然光衰减与微不可察的哑光颗粒，绝无杂乱纹理或抢眼眩光。
+function charcoalGallery(ctx, s) {
   const { width: w, height: h } = ctx.canvas
   const random = randomSequence(37852)
   const n = noiseTable(random)
   const px = ctx.createImageData(w, h)
   const scale = w / s.w
-  const dx = s.wx * scale, dy = s.wy * scale, horizon = s.horizon * scale
-  const radiusX = Math.max(s.height * 1.18, w / scale * 0.275) * scale
-  const radiusY = Math.max(s.height * 1.06, s.h * 0.39) * scale
-  const [tr, tg, tb] = tint
+  const horizon = s.horizon * scale
+  const screenX = s.wx * scale
   const p = px.data
 
   for (let y = 0, k = 0; y < h; y++) {
-    const v = (y - dy) / radiusY
     const above = y < horizon
-    const floor = (y - horizon) / Math.max(1, h - horizon)
-    const wallCrease = above ? 1 - 0.055 * Math.exp((y - horizon) / (h * 0.055)) : 1
-    const floorFade = above ? 1 : Math.exp(-floor * 1.35)
+    const yn = y / Math.max(1, h)
+    const floorT = above ? 0 : (y - horizon) / Math.max(1, h - horizon)
+    const crease = above ? 1 - 0.14 * Math.exp((y - horizon) / (h * 0.042)) : 1
     for (let x = 0; x < w; x++) {
-      const u = (x - dx) / radiusX, along = x / w
-      const r = Math.sqrt((u + 0.14 * v) * (u + 0.14 * v) + v * v)
-      const paper = n(x * 0.025, y * 0.027) * 0.55 + n(x * 0.075, y * 0.085) * 0.35
-      const grain = random() - 0.5
-      const fine = n(x * 0.34, y * 0.38)
-      const patches = n(x * 0.0045, y * 0.0055) * 0.028 + n(x * 0.011, y * 0.013) * 0.024
-      const tex = paper * 2.4 + fine * 1.3 + grain * 1.6
-
+      const xn = x / Math.max(1, w)
+      const grain = (random() - 0.5) * 1.4 + n(x * 0.18, y * 0.18) * 0.9
       if (above) {
-        const beam = smooth((1.06 - r) * 1.85)
-        const diffuse = Math.exp(-1.25 * r * r)
-        const scattered = Math.exp(-0.36 * (u * u + v * v))
-        const windowSweep = 0.045 * Math.exp(-1.1 * (v - 0.26 * u + 0.18) ** 2) * (1 - along * 0.7)
-        const vignette = 1 - 0.05 * Math.abs(along - 0.52) - 0.03 * (y / h)
-        const light = clamp(0.845 * vignette + 0.085 * beam + 0.075 * diffuse + 0.045 * scattered + windowSweep)
-        const lum = light * wallCrease * (1 + patches) * 255
-        const sunWarm = (beam * 0.5 + diffuse * 0.5) * 5.2
-        p[k++] = clamp((lum * tr + sunWarm + tex) / 255) * 255
-        p[k++] = clamp((lum * tg + sunWarm * 0.75 + tex) / 255) * 255
-        p[k++] = clamp((lum * tb + sunWarm * 0.25 + tex) / 255) * 255
+        // 左侧微弱侧光平缓过渡到右侧深灰背景，让暖白纸幕与灰绿釉陶瓷自然浮现
+        const sideGrad = Math.exp(-1.55 * (xn - 0.14) ** 2 - 1.2 * (yn - 0.34) ** 2)
+        const base = (27 + 10.5 * sideGrad - 4.5 * yn) * crease + grain
+        p[k++] = clamp(base / 255) * 255
+        p[k++] = clamp((base + 2.2) / 255) * 255
+        p[k++] = clamp((base + 3.4) / 255) * 255
         p[k++] = 255
       } else {
-        const bounce = 0.48 * Math.exp(-3.4 * u * u) + 0.38 * Math.exp(-0.7 * u * u)
-        const stone = n(x * 0.018, y * 0.22) * 0.035 + n(x * 0.035, y * 0.36) * 0.025
-        const lum = (202 + 24 * floorFade + 15 * bounce * floorFade) * (1 + stone)
-        p[k++] = clamp((lum * (tr * 0.985) + tex * 1.15) / 255) * 255
-        p[k++] = clamp((lum * (tg * 0.992) + tex * 1.15) / 255) * 255
-        p[k++] = clamp((lum * (tb * 0.995) + tex * 1.15) / 255) * 255
+        const dxPaper = (x - screenX) / Math.max(1, s.height * scale * 1.15)
+        const paperBounce = 6.5 * Math.exp(-1.3 * dxPaper * dxPaper) * Math.exp(-floorT * 2.6)
+        const base = 23.5 - 6.5 * floorT + paperBounce * 0.65 + grain * 0.9
+        p[k++] = clamp((base + paperBounce * 0.35) / 255) * 255
+        p[k++] = clamp((base + 1.5 + paperBounce * 0.25) / 255) * 255
+        p[k++] = clamp((base + 2.4) / 255) * 255
         p[k++] = 255
       }
     }
@@ -2089,21 +2393,102 @@ function daylightWall(ctx, s, tint = [0.95, 0.985, 0.975]) {
   ctx.putImageData(px, 0, 0)
 }
 
-// 轻盈素白石质悬台：纤薄比例、柔和天青漫射底影与丝缎银青细边。
+// 暖白哑光纸幕（第一眼视觉主体）：严格对齐三维 wall() 投影平面，带纤细立框厚度与克制纸肌理。
+function paperScreen(ctx, s, tint = [0.945, 0.925, 0.886]) {
+  const [tl, tr, br, bl] = s.screenQuad
+  const sw = Math.hypot(tr[0] - tl[0], tr[1] - tl[1])
+  const thick = Math.max(3, Math.min(6, sw * 0.013))
+  const [trc, tgc, tbc] = tint
+
+  ctx.save()
+
+  // 1. 纸幕背后投向深灰墙面的柔和建筑落影（方向与左前侧光一致，偏右下）
+  ctx.save()
+  ctx.shadowColor = 'rgba(4, 6, 7, 0.56)'
+  ctx.shadowBlur = Math.max(18, sw * 0.085)
+  ctx.shadowOffsetX = Math.max(10, sw * 0.036)
+  ctx.shadowOffsetY = Math.max(8, sw * 0.028)
+  ctx.beginPath()
+  ctx.moveTo(tl[0], tl[1]); ctx.lineTo(tr[0], tr[1]); ctx.lineTo(br[0], br[1]); ctx.lineTo(bl[0], bl[1])
+  ctx.closePath()
+  ctx.fillStyle = '#181a1c'
+  ctx.fill()
+  ctx.restore()
+
+  // 2. 纸幕面向雕塑的左侧窄立边厚度（克制的深炭色哑光木框）
+  ctx.beginPath()
+  ctx.moveTo(tl[0] - thick, tl[1] + 1)
+  ctx.lineTo(tl[0], tl[1])
+  ctx.lineTo(bl[0], bl[1])
+  ctx.lineTo(bl[0] - thick, bl[1] - 1)
+  ctx.closePath()
+  ctx.fillStyle = '#2d3133'
+  ctx.fill()
+
+  // 3. 暖白哑光纸面（柔和均匀的侧光过渡，无刺眼白斑光圈）
+  ctx.save()
+  ctx.beginPath()
+  ctx.moveTo(tl[0], tl[1]); ctx.lineTo(tr[0], tr[1]); ctx.lineTo(br[0], br[1]); ctx.lineTo(bl[0], bl[1])
+  ctx.closePath()
+  ctx.clip()
+
+  const r1 = Math.round(trc * 255), g1 = Math.round(tgc * 255), b1 = Math.round(tbc * 255)
+  const r2 = Math.round(trc * 241), g2 = Math.round(tgc * 239), b2 = Math.round(tbc * 235)
+  const grad = ctx.createLinearGradient(tl[0], tl[1], br[0], br[1])
+  grad.addColorStop(0, `rgb(${r1}, ${g1}, ${b1})`)
+  grad.addColorStop(0.55, `rgb(${Math.round((r1 + r2) * 0.5)}, ${Math.round((g1 + g2) * 0.5)}, ${Math.round((b1 + b2) * 0.5)})`)
+  grad.addColorStop(1, `rgb(${r2}, ${g2}, ${b2})`)
+  ctx.fillStyle = grad
+  ctx.fillRect(Math.min(tl[0], bl[0]) - 2, Math.min(tl[1], tr[1]) - 2,
+    Math.max(tr[0], br[0]) - Math.min(tl[0], bl[0]) + 4,
+    Math.max(bl[1], br[1]) - Math.min(tl[1], tr[1]) + 4)
+
+  // 极轻微的哑光棉纸纤维质感（极低不透明度，绝不干扰墨影边缘）
+  const random = randomSequence(9104)
+  const minX = Math.min(tl[0], bl[0]), maxX = Math.max(tr[0], br[0])
+  const minY = Math.min(tl[1], tr[1]), maxY = Math.max(bl[1], br[1])
+  const area = (maxX - minX) * (maxY - minY)
+  const specks = Math.min(900, Math.floor(area * 0.0045))
+  for (let i = 0; i < specks; i++) {
+    const px = minX + random() * (maxX - minX)
+    const py = minY + random() * (maxY - minY)
+    const dark = random() > 0.45
+    ctx.fillStyle = dark ? 'rgba(92, 84, 72, 0.028)' : 'rgba(255, 253, 248, 0.04)'
+    ctx.fillRect(px, py, 1.2 + random() * 1.4, 0.9)
+  }
+
+  // 纸幕四边极淡的暗边收口，增强纸面立体贴合感
+  ctx.strokeStyle = 'rgba(46, 42, 36, 0.14)'
+  ctx.lineWidth = 1.2
+  ctx.stroke()
+  ctx.restore()
+
+  // 4. 纤细的外缘暗框线（与深灰墙面清晰分层）
+  ctx.beginPath()
+  ctx.moveTo(tl[0], tl[1]); ctx.lineTo(tr[0], tr[1]); ctx.lineTo(br[0], br[1]); ctx.lineTo(bl[0], bl[1])
+  ctx.closePath()
+  ctx.strokeStyle = 'rgba(12, 14, 15, 0.62)'
+  ctx.lineWidth = 1
+  ctx.stroke()
+
+  ctx.restore()
+}
+
+// 沉静深灰哑光石台：托住灰绿釉雕塑而不喧宾夺主，带微弱侧光倒角线与台面漫射影。
 function podium(ctx, { cx, height, baseY, vertical }) {
-  const radius = height * (0.62 - 0.098 * vertical)
-  const tilt = 0.142 + 0.245 * vertical
-  const depth = 0.142
+  const radius = height * (0.58 - 0.09 * vertical)
+  const tilt = 0.138 + 0.23 * vertical
+  const depth = 0.125
   ctx.save()
   ctx.translate(cx, baseY)
   ctx.scale(radius, radius)
 
-  // 轻盈浮空底影（偏天青灰，绝非沉重纯黑）
-  pool(ctx, 0.06, depth + 0.02, 1.48, tilt * 1.42, ['rgba(30,58,54,0.22)', 'rgba(38,66,62,0.08)', 'rgba(38,66,62,0)'])
-  pool(ctx, -0.44, depth + 0.04, 1.38, tilt * 1.18, ['rgba(34,62,58,0.12)', 'rgba(34,62,58,0)'])
+  // 台座落于深石板地面的沉稳环境影
+  pool(ctx, 0.08, depth + 0.025, 1.42, tilt * 1.45, ['rgba(0,0,0,0.52)', 'rgba(0,0,0,0.18)', 'rgba(0,0,0,0)'])
+  pool(ctx, -0.35, depth + 0.03, 1.25, tilt * 1.15, ['rgba(0,0,0,0.22)', 'rgba(0,0,0,0)'])
 
-  const rim = ['#c4ccc9', '#f4f7f6', '#d8dfdd', '#aeb8b5', '#ffffff', '#cfd7d5', '#eff3f2', '#bcc5c2']
-  const stone = ['#cfd6d4', '#e5eae8', '#dae0de', '#cdd4d2', '#dfe5e3', '#f1f5f4', '#dce2e0', '#c7cfcd']
+  const sideTone = ['#25292b', '#2d3234', '#222628', '#1a1d1f', '#171a1c', '#1c1f21']
+  const rimTone = ['#3b4143', '#495052', '#353a3c', '#262a2c', '#212527', '#2b3032']
 
   function ellipse(r, y, fill) {
     ctx.beginPath()
@@ -2119,56 +2504,42 @@ function podium(ctx, { cx, height, baseY, vertical }) {
     ellipse(r, y, g)
   }
 
-  cylinder(0.962, depth - 0.036, 0.032, ['#aebfba', '#cad8d4', '#b8c8c3', '#dce7e4', '#a7b9b4'])
-  cylinder(0.985, depth - 0.048, 0.011, rim)
-  cylinder(1, 0.010, depth - 0.056, stone)
-  cylinder(0.996, 0.003, 0.010, rim)
-  cylinder(1, 0, 0.006, ['#cedcd8', '#f6faf9', '#d7e3e0', '#ffffff', '#c8d7d3', '#eef5f3'])
+  cylinder(0.955, depth - 0.032, 0.030, ['#151819', '#1f2325', '#171a1b', '#121415'])
+  cylinder(1, 0.008, depth - 0.040, sideTone)
+  cylinder(0.998, 0, 0.009, rimTone)
 
-  // 素白磨砂台面 + 雕塑投落于台面的浅淡漫射影
-  ellipse(0.996, 0, stops(ctx.createLinearGradient(-1, -0.14, 0.85, 0.16),
-    ['#e5efec', '#f2f7f5', '#ebf3f1', '#f9fcfb', '#ffffff']))
-  pool(ctx, -0.04, 0.0, 0.72, tilt * 0.78, ['rgba(32,62,58,0.14)', 'rgba(38,68,64,0.06)', 'rgba(38,68,64,0)'])
+  // 深灰哑光石台面 + 雕塑下方克制的漫射影
+  ellipse(0.994, 0, stops(ctx.createLinearGradient(-1, -0.1, 0.9, 0.14),
+    ['#303537', '#2b3032', '#262a2c', '#212527']))
+  pool(ctx, 0.04, 0.0, 0.68, tilt * 0.74, ['rgba(8,10,11,0.44)', 'rgba(10,12,13,0.16)', 'rgba(10,12,13,0)'])
 
-  ctx.lineWidth = 0.0032
-  ctx.strokeStyle = 'rgba(255,255,255,0.78)'
-  ctx.beginPath(); ctx.ellipse(0, 0, 0.885, tilt * 0.885, 0, 0, Math.PI * 2); ctx.stroke()
-  ctx.strokeStyle = 'rgba(42,74,68,0.14)'
-  ctx.beginPath(); ctx.ellipse(0, 0, 0.878, tilt * 0.878, 0, 0, Math.PI * 2); ctx.stroke()
-
-  // 前缘柔亮日光反光
-  pool(ctx, 0.62, tilt * 0.72, 0.34, 0.022, ['rgba(255,255,255,0.68)', 'rgba(255,255,255,0)'], -tilt * 0.85)
+  // 极克制的内圈刻线与左前侧光边缘反光
+  ctx.lineWidth = 0.003
+  ctx.strokeStyle = 'rgba(232, 228, 220, 0.10)'
+  ctx.beginPath(); ctx.ellipse(0, 0, 0.89, tilt * 0.89, 0, 0, Math.PI * 2); ctx.stroke()
+  pool(ctx, -0.58, tilt * 0.68, 0.32, 0.018, ['rgba(236,232,224,0.16)', 'rgba(236,232,224,0)'], tilt * 0.72)
   ctx.restore()
 }
 function drawRoom(container, s, work) {
-  const { w, h, wx, cx, cy, horizon, scale, height } = s
+  const { w, h, horizon, scale } = s
   const ctx = surface(container.querySelector('#room'), w, h, scale)
-  daylightWall(ctx, s, work?.theme?.wallTint)
+  charcoalGallery(ctx, s)
 
-  // 墙面与地面之间的细腻建筑交线
-  ctx.fillStyle = 'rgba(36, 62, 58, 0.13)'
-  ctx.fillRect(0, horizon, w, 0.85)
-  const base = ctx.createLinearGradient(0, horizon, 0, horizon + 10)
-  ctx.fillStyle = stops(base, ['rgba(36, 62, 58, 0.075)', 'rgba(36, 62, 58, 0)'])
-  ctx.fillRect(0, horizon, w, 10)
+  // 墙面与地面之间的克制建筑交线
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.34)'
+  ctx.fillRect(0, horizon, w, 1)
+  const base = ctx.createLinearGradient(0, horizon, 0, horizon + 12)
+  ctx.fillStyle = stops(base, ['rgba(0, 0, 0, 0.22)', 'rgba(0, 0, 0, 0)'])
+  ctx.fillRect(0, horizon, w, 12)
 
+  paperScreen(ctx, s, work?.theme?.wallTint)
   podium(ctx, s)
 
-  // 轻盈晨光微尘与柔和空气光晕（以柔边椭圆叠加，避免硬边光束折痕）
-  const air = surface(container.querySelector('#air'), w, h, scale)
-  pool(air, w * 0.24, h * 0.22, w * 0.42, h * 0.44, ['rgba(255,255,255,0.16)', 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0)'], 0.34)
-  pool(air, cx * 1.05, cy * 0.88, height * 1.25, height * 1.05, ['rgba(255,255,255,0.14)', 'rgba(255,255,255,0)'], 0.24)
-
-  const random = randomSequence(7812)
-  for (let i = 0; i < Math.min(w * h * 0.00024, 240); i++) {
-    const x = random() * w, y = random() * h
-    const distance = Math.abs(y - cy - 0.16 * (x - cx)) / height
-    const a = clamp(0.95 - distance) * random() * 0.42 * clamp((wx - x) / height + 0.15)
-    if (a < 0.04 || y > horizon) continue
-    const r = 0.4 + random() ** 3.5 * 1.1
-    air.fillStyle = 'rgba(255,255,255,' + a + ')'
-    air.beginPath(); air.arc(x, y, r, 0, Math.PI * 2); air.fill()
-    if (r > 1.05) pool(air, x, y, 4.2 * r, 4.2 * r, ['rgba(255,255,255,' + (a * 0.35) + ')', 'rgba(255,255,255,0)'])
+  // 清空空气叠加层：收掉浮尘和眩光，保持展厅画面干净克制
+  const airEl = container.querySelector('#air')
+  if (airEl) {
+    const air = surface(airEl, w, h, scale)
+    air.clearRect(0, 0, w, h)
   }
 }
 
@@ -2207,7 +2578,7 @@ void main(){
   gl_Position=vec4(world.x/extent,-(world.y*c+world.z*s)/extent,-depth,1.-depth/lens);
 }`
 
-// 晨光天青瓷与透润玉釉着色：柔和天光漫反射 + 方向日光自遮挡 + 瓷面微雾颗粒 + 润白边缘高光。
+// 低饱和灰绿釉陶瓷着色：克制侧光 + 清晰块体自遮挡与倒角厚度 + 右侧纸幕暖色微弱回光，无塑料反光或喧宾夺主的高光。
 const fragmentSource = `#version 300 es
 precision highp float;
 precision highp sampler3D;
@@ -2239,14 +2610,14 @@ float sheen(float distance,float sharpness) {
 void main(){
   vec3 margin=radii-abs(relative)+abs(normal)*100.;
   float edge=min(margin.x,min(margin.y,margin.z));
-  vec3 bevel=clamp(1.-margin/.38,0.,1.)*sign(relative);
+  vec3 bevel=clamp(1.-margin/.36,0.,1.)*sign(relative);
   vec3 n=normalize(normal+bevel);
   vec3 N=normalize(basis*n);
   vec3 V=normalize(view);
   vec3 R=reflect(-V,N);
 
-  float occ=mass(1.3,1.)*.86+mass(3.2,2.2)*.72+mass(7.5,3.55)*.66+mass(14.,4.4)*.48;
-  float ao=exp(-occ*.84);
+  float occ=mass(1.3,1.)*.92+mass(3.2,2.2)*.78+mass(7.5,3.55)*.68+mass(14.,4.4)*.48;
+  float ao=exp(-occ*.96);
   float facing=max(dot(n,ray),0.);
   float visibility=1.;
   if(facing>.001) {
@@ -2254,37 +2625,40 @@ void main(){
       float stepSize=float(i*i)*1.6;
       vec3 at=(point+normal*.6+ray*stepSize)/units+.5;
       if(any(lessThan(at,vec3(0)))||any(greaterThan(at,vec3(1)))) break;
-      visibility*=1.-textureLod(occupancy,at,log2(float(i))+.35).r*.92;
+      visibility*=1.-textureLod(occupancy,at,log2(float(i))+.35).r*.94;
     }
   }
 
   float stamp=rand(floor(gl_FragCoord.xy));
-  float ceramic=rand(vec2(floor(point.y*12.+point.x*.09),floor(tone*370.)));
-  float grain=(ceramic*.042+stamp*.030-.036);
+  float ceramic=rand(vec2(floor(point.y*10.+point.x*.08),floor(tone*370.)));
+  float grain=(ceramic*.026+stamp*.018-.022);
 
-  float yaw=atan(R.x,R.z)+.24*(tone-.5)+grain*.22;
-  float windowBox=sheen(yaw-1.08,5.5)+sheen(yaw+.55,9.)*.65+sheen(yaw+2.4,7.)*.48;
-  float glazeSpec=sheen(yaw-1.42,110.)+.55*sheen(yaw+.72,165.);
+  float yaw=atan(R.x,R.z)+.18*(tone-.5)+grain*.16;
+  float satinBand=sheen(yaw-1.05,4.8)+sheen(yaw+.62,8.5)*.45;
+  float glazeSpec=sheen(yaw-1.36,72.)*.55;
 
-  float sky=smoothstep(-.18,.92,-N.y);
-  float groundBounce=smoothstep(.1,.95,N.y);
-  float grad=clamp(.52-point.y/units,0.,1.);
+  float sky=smoothstep(-.22,.92,-N.y);
+  float leftKey=max(0.,-N.x*.65+N.z*.76);
+  float paperBounce=max(0.,N.x*.88+N.z*.32)*smoothstep(-.3,.8,N.x);
   float sun=facing*visibility;
-  float fresnel=pow(1.-abs(dot(N,V)),2.7);
-  float lip=1.-smoothstep(.03,.32,edge);
+  float fresnel=pow(1.-abs(dot(N,V)),3.0);
+  float lip=1.-smoothstep(.04,.34,edge);
 
-  vec3 base=mix(glazeA,glazeB,.16+tone*.64);
-  vec3 shadowTint=mix(glazeA*vec3(.54,.62,.66),vec3(.46,.57,.58),.18);
+  vec3 base=mix(glazeA,glazeB,.16+tone*.54);
+  vec3 deepGlaze=mix(glazeA*vec3(.30,.34,.33),vec3(.13,.15,.15),.32);
 
-  float lit=.30+.44*sun+.32*sky+.14*max(0.,-N.x)+.08*groundBounce+.07*grad;
-  float shaded=mix(.38,1.0,ao);
-  vec3 diffuse=mix(shadowTint,base,clamp(lit*shaded,.06,1.))*(.80+.26*lit);
+  float lit=.18+.56*sun+.22*sky+.14*leftKey;
+  float shaded=mix(.32,1.0,ao);
+  vec3 diffuse=mix(deepGlaze,base,clamp(lit*shaded,.04,1.))*(.74+.32*lit);
 
-  vec3 spec=vec3(.98,.995,.99)*(.15*windowBox+.30*glazeSpec)*(.36+.64*ao);
-  vec3 rim=mix(glazeB,vec3(1.,.998,.99),.60)*(fresnel*.24+lip*(.11+.23*ao)*(.62+.38*sky));
-  vec3 sunKiss=vec3(1.,.99,.96)*sun*.13*(.4+.6*ao);
+  // 右侧暖白纸幕的微弱漫反射回光，勾出深灰背景下的右侧轮廓厚度
+  vec3 bounce=vec3(.92,.89,.82)*paperBounce*.11*(.45+.55*ao);
+  // 克制的哑光陶瓷缎面高光与倒角细线
+  vec3 spec=vec3(.93,.94,.91)*(.09*satinBand+.14*glazeSpec)*(.34+.66*ao)*(.45+.55*sun);
+  vec3 rim=mix(glazeB,vec3(.88,.89,.85),.38)*(fresnel*.15+lip*(.09+.17*ao)*(.48+.52*sky));
+  vec3 keyWarm=vec3(.97,.95,.90)*sun*.08*(.4+.6*ao);
 
-  vec3 rgb=diffuse+spec+rim+sunKiss+grain*.06;
+  vec3 rgb=diffuse+bounce+spec+rim+keyWarm+grain*.04;
   color=vec4(clamp(rgb,0.,1.),1.);
 }`
 
@@ -2460,14 +2834,14 @@ function softwareMetal(canvas, initialWork) {
             const [wx, wy, wz] = xform(x + sx * hw, y + sy * hh, z + sz * hd)
             return s.camera(wx * s.unit, wy * s.unit, wz * s.unit)
           })
-          const light = 64 + 18 * Math.max(0, -ny) + 12 * Math.max(0, nz) + 6 * b.tone
-          const l = Math.min(94, Math.max(46, light))
+          const light = 32 + 22 * Math.max(0, -ny) + 18 * Math.max(0, -nx * 0.6 + nz * 0.8) + 6 * b.tone
+          const l = Math.min(72, Math.max(24, light))
           ctx.beginPath()
           poly.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))
           ctx.closePath()
           ctx.fillStyle = `hsl(${hue}, ${sat}%, ${l}%)`
           ctx.fill()
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'
+          ctx.strokeStyle = 'rgba(232, 228, 220, 0.14)'
           ctx.lineWidth = 0.55
           ctx.stroke()
         }
@@ -2487,7 +2861,7 @@ const gallery = get('gallery'), stage = get('stage')
 const range = get('angle'), play = get('play'), expand = get('expand')
 const gauge = range.parentElement
 const ticks = gauge.querySelector('.ticks'), readout = gauge.querySelector('output')
-const worksNav = get('works'), stopsBox = get('stops')
+const worksNav = get('works'), stopsBox = get('stops'), customBtn = get('customTrigger')
 const titleWrap = get('titleWrap'), titleEl = get('workTitle'), metaEl = get('workMeta'), sealGlyphs = get('sealGlyphs')
 const composer = get('composer'), customForm = get('customForm'), customText = get('customText')
 const glazePicker = get('glazePicker'), stylePicker = get('stylePicker')
@@ -2511,7 +2885,7 @@ let isComposing = false
 const polyBuf = new Float64Array(12)
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
-// 构建顶部五组内置作品 + 自定按钮
+// 构建抽屉内五组内置作品切换按钮
 const workButtons = new Map()
 for (const w of works) {
   const btn = document.createElement('button')
@@ -2526,17 +2900,7 @@ for (const w of works) {
   workButtons.set(w.id, btn)
 }
 
-const customBtn = document.createElement('button')
-customBtn.type = 'button'
-customBtn.id = 'customTrigger'
-customBtn.className = 'custom-btn'
-customBtn.setAttribute('aria-controls', 'composer')
-customBtn.setAttribute('aria-expanded', 'false')
-customBtn.title = '输入 2–4 个字实时生成纯刚体雕塑 (C)'
-customBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>自定`
 customBtn.onclick = () => setComposerOpen(composer.hidden)
-worksNav.append(customBtn)
-workButtons.set('custom', customBtn)
 
 // 构建釉色选择器
 const glazeButtons = new Map()
@@ -2710,7 +3074,7 @@ function applyTheme(work) {
   document.title = work.title + ' · 光影雕塑'
   const labels = work.stops.map(st => st.label).join('、')
   stage.setAttribute('aria-label',
-    `晨光照在悬浮于白石台上方的纯刚体${work.craft}雕塑上，绕球心 360° 旋转时可在墙面投射出${labels}。`)
+    `克制侧光照在深灰哑光石台上方的纯刚体${work.craft}雕塑上，绕球心 360° 旋转时可在右侧暖白哑光纸幕上投射出${labels}。`)
   renderSeal(work.title)
   for (const [id, btn] of workButtons) {
     if (id === work.id) btn.setAttribute('aria-current', 'true')
@@ -2719,9 +3083,19 @@ function applyTheme(work) {
 }
 
 function drawShadow(M) {
-  shadow.clearRect(s.wx - s.height * 1.25, s.wy - s.height * 1.25, s.height * 2.5, s.height * 2.5)
+  shadow.clearRect(0, 0, s.w, s.h)
   shadow.save()
-  shadow.globalAlpha = 0.85
+  // 将投影严格裁切在右侧暖白哑光纸幕平面内，避免大角度旋转时溢出到深灰墙面
+  const [tl, tr, br, bl] = s.screenQuad
+  shadow.beginPath()
+  shadow.moveTo(tl[0], tl[1])
+  shadow.lineTo(tr[0], tr[1])
+  shadow.lineTo(br[0], br[1])
+  shadow.lineTo(bl[0], bl[1])
+  shadow.closePath()
+  shadow.clip()
+
+  shadow.globalAlpha = 0.92
   shadow.beginPath()
   const blocks = activeWork.blocks
   for (let i = 0; i < blocks.length; i++) {
@@ -2789,7 +3163,8 @@ function resize() {
   s = stageLayout(stage.clientWidth, stage.clientHeight, window.devicePixelRatio)
   drawRoom(stage, s, activeWork)
   shadow = surface(shade, s.w, s.h, s.scale)
-  shade.style.filter = 'blur(' + Math.max(0.95, s.height * 0.0052) + 'px)'
+  // 克制的光学半影软边：平滑 120×120 斜边阶梯的同时保住细笔画、蝴蝶触角与宋体撇锋
+  shade.style.filter = 'blur(' + Math.max(0.68, s.height * 0.0031) + 'px)'
   renderer.resize(s)
   paintQuat(currentQ, onTour ? tourDeg : null)
 }
@@ -3065,7 +3440,7 @@ document.addEventListener('keydown', e => {
 </head>
 <body>
   <main id="gallery" aria-label="晨光集光影雕塑">
-    <div id="stage" role="img" aria-label="晨光照在悬浮于白石台上方的纯刚体青瓷雕塑上，绕球心 360° 旋转雕塑时，墙上的影子随空间姿态实时投射出多个汉字。">
+    <div id="stage" role="img" aria-label="克制侧光照在深灰哑光石台上方的低饱和灰绿釉纯刚体雕塑上，绕球心 360° 旋转时，右侧暖白哑光纸幕上实时投射出多个汉字或图案。">
       <canvas id="room"></canvas>
       <canvas id="shade"></canvas>
       <canvas id="metal"></canvas>
@@ -3074,34 +3449,57 @@ document.addEventListener('keydown', e => {
     <header>
       <div class="title" id="titleWrap">
         <h1 id="workTitle">山水</h1>
-        <svg id="seal" class="seal" viewBox="0 0 24 34" width="20" height="28" aria-hidden="true">
-          <rect x="1" y="1" width="22" height="32" rx="3.2" fill="#c85b4a"/>
-          <rect x="3.1" y="3.1" width="17.8" height="27.8" rx="1.7" fill="none" stroke="#fff8f5" stroke-width="0.9" stroke-opacity="0.82"/>
-          <g id="sealGlyphs" fill="#fff9f6" text-anchor="middle"></g>
+        <svg id="seal" class="seal" viewBox="0 0 24 34" width="19" height="27" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="32" rx="3.2" fill="#a84b3e"/>
+          <rect x="3.1" y="3.1" width="17.8" height="27.8" rx="1.7" fill="none" stroke="#f5efe9" stroke-width="0.85" stroke-opacity="0.72"/>
+          <g id="sealGlyphs" fill="#f7f2ec" text-anchor="middle"></g>
         </svg>
-        <span id="workMeta">天青叠石</span>
+        <span id="workMeta">青灰叠石</span>
       </div>
-      <nav id="works" class="works" aria-label="切换雕塑作品"></nav>
-      <button id="expand" aria-label="进入全屏" title="进入全屏 (F)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path class="open" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
-          <path class="close" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button type="button" id="customTrigger" class="menu-btn" aria-controls="composer" aria-expanded="false" title="切换作品或自定刚体 (C)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="4.5" width="7" height="6.5" rx="1"/>
+            <rect x="13.5" y="4.5" width="7" height="6.5" rx="1"/>
+            <path d="M4 16.5h16M4 20h10"/>
+          </svg>
+          <span>作品 · 自定</span>
+        </button>
+        <button id="expand" aria-label="进入全屏" title="进入全屏 (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path class="open" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+            <path class="close" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
-    <section id="composer" class="composer" hidden aria-label="自定义纯刚体字形与图案雕塑">
-      <form id="customForm" class="composer-row" novalidate>
-        <label for="customText" class="composer-label">纯刚体自定</label>
-        <input id="customText" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="输入 2–4 个字或 Emoji">
-        <div id="glazePicker" class="glazes" role="radiogroup" aria-label="选择釉色"></div>
-        <button type="submit" class="apply">生成雕塑</button>
-        <button type="button" id="closeComposer" class="dismiss" aria-label="关闭自定义面板" title="关闭 (Esc)">
+    <section id="composer" class="composer" hidden aria-label="作品目录与纯刚体自定">
+      <div class="drawer-head">
+        <span class="drawer-section-title">馆藏作品</span>
+        <button type="button" id="closeComposer" class="dismiss" aria-label="关闭面板" title="关闭 (Esc)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
             <path d="M6 6l12 12M18 6 6 18"/>
           </svg>
         </button>
+      </div>
+      <nav id="works" class="works" aria-label="切换雕塑作品"></nav>
+
+      <div class="drawer-divider" aria-hidden="true"></div>
+
+      <form id="customForm" class="composer-row" novalidate>
+        <label for="customText" class="composer-label">自定</label>
+        <input id="customText" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="输入 2–4 个字或 Emoji">
+        <button type="submit" class="apply">生成</button>
       </form>
+      <div class="composer-tools">
+        <div id="glazePicker" class="glazes" role="radiogroup" aria-label="选择釉色"></div>
+        <div id="stylePicker" class="mode-switch" role="radiogroup" aria-label="图案提取方式">
+          <button type="button" role="radio" data-style="auto" aria-checked="true" title="自动识别外形剪影或人像版画">自动</button>
+          <button type="button" role="radio" data-style="silhouette" aria-checked="false" title="仅保留外轮廓实心剪影">剪影</button>
+          <button type="button" role="radio" data-style="woodcut" aria-checked="false" title="提取轮廓描边与内部五官细节">版画</button>
+        </div>
+      </div>
       <div class="composer-foot">
         <div class="samples" aria-label="示例字组与图案">
           <span>示例</span>
@@ -3112,11 +3510,6 @@ document.addEventListener('keydown', e => {
           <button type="button" data-sample="☀️🌙⭐" title="三面日月星">☀️🌙⭐</button>
           <button type="button" data-sample="云雨">云雨</button>
           <button type="button" data-sample="春夏秋冬">春夏秋冬</button>
-        </div>
-        <div id="stylePicker" class="mode-switch" role="radiogroup" aria-label="图案提取方式">
-          <button type="button" role="radio" data-style="auto" aria-checked="true" title="自动识别外形剪影或人像版画">自动</button>
-          <button type="button" role="radio" data-style="silhouette" aria-checked="false" title="仅保留外轮廓实心剪影">剪影</button>
-          <button type="button" role="radio" data-style="woodcut" aria-checked="false" title="提取轮廓描边与内部五官细节">版画</button>
         </div>
       </div>
       <p id="composerMsg" class="composer-msg" role="status" aria-live="polite"></p>
@@ -3142,12 +3535,12 @@ document.addEventListener('keydown', e => {
         <div id="stops" class="stops" role="group" aria-label="字形视角"></div>
       </div>
       <div class="hint" title="在画面上任意方向拖动可绕球心 360° 自由旋转，滚轮或 Q/E 微调倾角">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.5"/>
-          <ellipse cx="12" cy="12" rx="8.5" ry="3.4"/>
-          <ellipse cx="12" cy="12" rx="3.4" ry="8.5"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.2"/>
+          <ellipse cx="12" cy="12" rx="8.2" ry="3.2"/>
+          <ellipse cx="12" cy="12" rx="3.2" ry="8.2"/>
         </svg>
-        360° 球心拖动
+        360° 拖动
       </div>
     </footer>
   </main>

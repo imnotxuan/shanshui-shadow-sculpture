@@ -44,14 +44,14 @@ export function softwareMetal(canvas, initialWork) {
             const [wx, wy, wz] = xform(x + sx * hw, y + sy * hh, z + sz * hd)
             return s.camera(wx * s.unit, wy * s.unit, wz * s.unit)
           })
-          const light = 64 + 18 * Math.max(0, -ny) + 12 * Math.max(0, nz) + 6 * b.tone
-          const l = Math.min(94, Math.max(46, light))
+          const light = 32 + 22 * Math.max(0, -ny) + 18 * Math.max(0, -nx * 0.6 + nz * 0.8) + 6 * b.tone
+          const l = Math.min(72, Math.max(24, light))
           ctx.beginPath()
           poly.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))
           ctx.closePath()
           ctx.fillStyle = `hsl(${hue}, ${sat}%, ${l}%)`
           ctx.fill()
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'
+          ctx.strokeStyle = 'rgba(232, 228, 220, 0.14)'
           ctx.lineWidth = 0.55
           ctx.stroke()
         }
